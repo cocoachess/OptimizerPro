@@ -1,0 +1,483 @@
+{
+  "protected": [
+    { "package": "Microsoft.WindowsStore", "reason": "The Microsoft Store is how Windows applications are installed and repaired." },
+    { "package": "Microsoft.StorePurchaseApp", "reason": "Required by the Microsoft Store for purchases and licences." },
+    { "package": "Microsoft.DesktopAppInstaller", "reason": "Provides winget and app-installation support. Removing it breaks application updates." },
+    { "package": "Microsoft.SecHealthUI", "reason": "The Windows Security interface. Removing it hides virus and threat protection." },
+    { "package": "Microsoft.Windows.ShellExperienceHost", "reason": "Part of the Windows shell. Removing it breaks the Start menu and taskbar." },
+    { "package": "Microsoft.Windows.StartMenuExperienceHost", "reason": "Part of the Start menu. Removing it breaks the Windows shell." },
+    { "package": "Microsoft.Windows.Search", "reason": "Windows Search UI used by the Start menu and search box." },
+    { "package": "Microsoft.AAD.BrokerPlugin", "reason": "Account and sign-in broker used by Windows." },
+    { "package": "Microsoft.AccountsControl", "reason": "Account control used for user account changes." },
+    { "package": "Microsoft.VCLibs*", "reason": "Visual C++ runtime that other applications depend on." },
+    { "package": "Microsoft.NET.Native*", "reason": ".NET Native runtime that other applications depend on." },
+    { "package": "Microsoft.UI.Xaml*", "reason": "WinUI framework used to render Windows applications." },
+    { "package": "Microsoft.Win32WebViewHost", "reason": "WebView host used by Windows components." },
+    { "package": "MicrosoftWindows.Client*", "reason": "Windows feature packages." },
+    { "package": "Microsoft.WindowsAppRuntime*", "reason": "Windows App Runtime used by many applications." },
+    { "package": "Microsoft.Services.Store.Engagement", "reason": "" }
+  ],
+  "apps": [
+    {
+      "package": "Microsoft.BingWeather",
+      "name": "MSN Weather",
+      "category": "Microsoft add-ons",
+      "description": "Weather forecasts from MSN. Weather still appears in the taskbar widget and on the web.",
+      "risk": "Safe",
+      "afterRemoval": "Taskbar widgets and bing.com/weather keep working.",
+      "includedByDefault": true
+    },
+    {
+      "package": "Microsoft.BingNews",
+      "name": "MSN News",
+      "category": "Microsoft add-ons",
+      "description": "A news reader that promotes MSN content and advertisements.",
+      "risk": "Safe",
+      "afterRemoval": "News is still available in any browser.",
+      "includedByDefault": true
+    },
+    {
+      "package": "Microsoft.BingSearch",
+      "name": "Bing Search in Windows",
+      "category": "Microsoft add-ons",
+      "description": "Adds web results to Windows Search. Local file and app search is unaffected.",
+      "risk": "Safe",
+      "afterRemoval": "Start menu search only returns local apps and files.",
+      "includedByDefault": true
+    },
+    {
+      "package": "Microsoft.MicrosoftSolitaireCollection",
+      "name": "Solitaire Collection",
+      "category": "Games",
+      "description": "A card game bundle that shows interstitial video ads.",
+      "risk": "Safe",
+      "includedByDefault": true
+    },
+    {
+      "package": "Microsoft.MicrosoftOfficeHub",
+      "name": "Microsoft 365 (Office) hub",
+      "category": "Microsoft add-ons",
+      "description": "An advertising shell that promotes Microsoft 365 subscriptions. It is not Word, Excel or Office itself.",
+      "risk": "Safe",
+      "afterRemoval": "Installed Office applications are unaffected.",
+      "includedByDefault": true
+    },
+    {
+      "package": "Microsoft.GetHelp",
+      "name": "Get Help",
+      "category": "Microsoft add-ons",
+      "description": "Opens a support chat window. Not required by Windows.",
+      "risk": "Safe",
+      "includedByDefault": true
+    },
+    {
+      "package": "Microsoft.Getstarted",
+      "name": "Tips",
+      "category": "Microsoft add-ons",
+      "description": "The Tips and suggestions app that shows promotional Windows content.",
+      "risk": "Safe",
+      "includedByDefault": true
+    },
+    {
+      "package": "Microsoft.WindowsFeedbackHub",
+      "name": "Feedback Hub",
+      "category": "Microsoft add-ons",
+      "description": "Sends feedback and diagnostics to Microsoft. Not needed for normal use.",
+      "risk": "Safe",
+      "afterRemoval": "Feedback can still be sent from the web.",
+      "includedByDefault": true
+    },
+    {
+      "package": "Microsoft.MixedReality.Portal",
+      "name": "Mixed Reality Portal",
+      "category": "Microsoft add-ons",
+      "description": "Setup for Windows Mixed Reality headsets on hardware that supports it.",
+      "risk": "Safe",
+      "includedByDefault": true
+    },
+    {
+      "package": "Microsoft.549981C3F5F10",
+      "name": "Cortana",
+      "category": "Microsoft add-ons",
+      "description": "The legacy Cortana assistant, superseded by Windows search and voice typing.",
+      "risk": "Safe",
+      "includedByDefault": true
+    },
+    {
+      "package": "Microsoft.Microsoft3DViewer",
+      "name": "3D Viewer",
+      "category": "Microsoft add-ons",
+      "description": "Opens 3D model files. Rarely used on a typical desktop.",
+      "risk": "Safe",
+      "includedByDefault": true
+    },
+    {
+      "package": "Microsoft.ZuneVideo",
+      "name": "Movies & TV",
+      "category": "Media",
+      "description": "Plays purchased movies and TV shows. A local media player is usually enough.",
+      "risk": "Safe",
+      "afterRemoval": "Purchased films stay in your Microsoft account library.",
+      "includedByDefault": false
+    },
+    {
+      "package": "Microsoft.ZuneMusic",
+      "name": "Media Player",
+      "category": "Media",
+      "description": "Microsoft's music player. Removing it leaves other media players available.",
+      "risk": "Caution",
+      "includedByDefault": false
+    },
+    {
+      "package": "Microsoft.SkypeApp",
+      "name": "Skype",
+      "category": "Communication",
+      "description": "The legacy Skype messenger, no longer developed.",
+      "risk": "Safe",
+      "afterRemoval": "The Skype web app still works.",
+      "includedByDefault": true
+    },
+    {
+      "package": "MicrosoftTeams",
+      "name": "Microsoft Teams (personal)",
+      "category": "Communication",
+      "description": "The consumer Teams client that starts with Windows. Work or school Teams is a separate install.",
+      "risk": "Caution",
+      "afterRemoval": "Teams can be reinstalled from the Microsoft Store.",
+      "includedByDefault": false
+    },
+    {
+      "package": "Microsoft.OutlookForWindows",
+      "name": "Outlook (new)",
+      "category": "Communication",
+      "description": "The new Outlook mail client for Windows that replaced the Mail app.",
+      "risk": "Caution",
+      "afterRemoval": "Mail accounts keep working in a browser or another client.",
+      "includedByDefault": false
+    },
+    {
+      "package": "Microsoft.YourPhone",
+      "name": "Phone Link",
+      "category": "Microsoft add-ons",
+      "description": "Mirrors an Android or iOS phone on the desktop.",
+      "risk": "Safe",
+      "includedByDefault": false
+    },
+    {
+      "package": "Microsoft.People",
+      "name": "People",
+      "category": "Microsoft add-ons",
+      "description": "A contacts hub for the Microsoft account. Contacts still live in the Mail and Outlook apps.",
+      "risk": "Safe",
+      "includedByDefault": true
+    },
+    {
+      "package": "Microsoft.WindowsMaps",
+      "name": "Maps",
+      "category": "Microsoft add-ons",
+      "description": "Offline maps and navigation for Windows.",
+      "risk": "Safe",
+      "afterRemoval": "Maps are available in any browser.",
+      "includedByDefault": true
+    },
+    {
+      "package": "Microsoft.GamingApp",
+      "name": "Xbox",
+      "category": "Gaming",
+      "description": "The Xbox launcher, store and social features for PC Game Pass.",
+      "risk": "Caution",
+      "afterRemoval": "Game Pass games that depend on the Xbox app cannot be launched.",
+      "includedByDefault": false
+    },
+    {
+      "package": "Microsoft.XboxApp",
+      "name": "Xbox Console Companion",
+      "category": "Gaming",
+      "description": "A legacy companion app for Xbox consoles, replaced by the Xbox app.",
+      "risk": "Safe",
+      "includedByDefault": true
+    },
+    {
+      "package": "Microsoft.XboxGamingOverlay",
+      "name": "Xbox Game Bar",
+      "category": "Gaming",
+      "description": "The Win+G overlay with capture, performance widgets and social features.",
+      "risk": "Caution",
+      "afterRemoval": "Win+G stops working. Games and the Game Bar shortcut are unaffected otherwise.",
+      "includedByDefault": false
+    },
+    {
+      "package": "Microsoft.XboxSpeechToTextOverlay",
+      "name": "Xbox speech to text",
+      "category": "Gaming",
+      "description": "Speech-to-text overlay for party chat.",
+      "risk": "Safe",
+      "includedByDefault": true
+    },
+    {
+      "package": "Microsoft.XboxIdentityProvider",
+      "name": "Xbox Identity Provider",
+      "category": "Gaming",
+      "description": "Sign-in broker used by Xbox-enabled and some Store games.",
+      "risk": "Caution",
+      "afterRemoval": "Games that require an Xbox sign-in may not launch.",
+      "includedByDefault": false
+    },
+    {
+      "package": "Microsoft.MicrosoftStickyNotes",
+      "name": "Sticky Notes",
+      "category": "Productivity",
+      "description": "Quick desktop notes.",
+      "risk": "Caution",
+      "includedByDefault": false
+    },
+    {
+      "package": "Microsoft.Todos",
+      "name": "Microsoft To Do",
+      "category": "Productivity",
+      "description": "A task list tied to the Microsoft account.",
+      "risk": "Safe",
+      "includedByDefault": false
+    },
+    {
+      "package": "Microsoft.PowerAutomateDesktop",
+      "name": "Power Automate",
+      "category": "Productivity",
+      "description": "Desktop flow automation. Not needed for normal desktop use.",
+      "risk": "Safe",
+      "includedByDefault": true
+    },
+    {
+      "package": "Microsoft.Clipchamp.Clipchamp",
+      "name": "Clipchamp",
+      "category": "Media",
+      "description": "A video editor that promotes Microsoft 365 and exports slowly unless you subscribe.",
+      "risk": "Safe",
+      "includedByDefault": true
+    },
+    {
+      "package": "Clipchamp.Clipchamp",
+      "name": "Clipchamp",
+      "category": "Media",
+      "description": "A video editor that promotes Microsoft 365 and exports slowly unless you subscribe.",
+      "risk": "Safe",
+      "includedByDefault": true
+    },
+    {
+      "package": "Microsoft.Copilot",
+      "name": "Copilot",
+      "category": "Privacy",
+      "description": "The Windows Copilot assistant panel, which sends prompts to Microsoft's cloud services.",
+      "risk": "Caution",
+      "afterRemoval": "Copilot remains available at copilot.microsoft.com.",
+      "includedByDefault": true
+    },
+    {
+      "package": "MicrosoftCorporationII.MicrosoftFamily",
+      "name": "Microsoft Family",
+      "category": "Microsoft add-ons",
+      "description": "Family safety controls, only useful on accounts managed by a family group.",
+      "risk": "Safe",
+      "includedByDefault": true
+    },
+    {
+      "package": "Microsoft.Windows.DevHome",
+      "name": "Dev Home",
+      "category": "Microsoft add-ons",
+      "description": "A developer dashboard. Irrelevant on non-developer machines.",
+      "risk": "Safe",
+      "includedByDefault": true
+    },
+    {
+      "package": "Microsoft.WindowsAlarms",
+      "name": "Clock",
+      "category": "Utilities",
+      "description": "Alarms, timers, stopwatch and world clock.",
+      "risk": "Caution",
+      "includedByDefault": false
+    },
+    {
+      "package": "Microsoft.WindowsCamera",
+      "name": "Camera",
+      "category": "Utilities",
+      "description": "The built-in camera app. Webcam use in other apps is unaffected.",
+      "risk": "Caution",
+      "includedByDefault": false
+    },
+    {
+      "package": "Microsoft.WindowsSoundRecorder",
+      "name": "Sound Recorder",
+      "category": "Utilities",
+      "description": "Simple voice recording.",
+      "risk": "Caution",
+      "includedByDefault": false
+    },
+    {
+      "package": "Microsoft.ScreenSketch",
+      "name": "Snipping Tool",
+      "category": "Utilities",
+      "description": "Screenshots and screen recording. Part of the Windows 11 shell experience.",
+      "risk": "Caution",
+      "afterRemoval": "Print Screen still copies to the clipboard in Windows 11.",
+      "includedByDefault": false
+    },
+    {
+      "package": "Microsoft.Photos",
+      "name": "Photos",
+      "category": "Utilities",
+      "description": "The default image viewer and a probable default handler for common image formats.",
+      "risk": "Caution",
+      "afterRemoval": "Another image viewer must be set as the default.",
+      "includedByDefault": false
+    },
+    {
+      "package": "Microsoft.Paint",
+      "name": "Paint",
+      "category": "Utilities",
+      "description": "The classic image editor.",
+      "risk": "Caution",
+      "includedByDefault": false
+    },
+    {
+      "package": "Microsoft.WindowsNotepad",
+      "name": "Notepad",
+      "category": "Utilities",
+      "description": "The default plain-text editor and probable default handler for .txt files.",
+      "risk": "Caution",
+      "afterRemoval": ".txt files need another default editor.",
+      "includedByDefault": false
+    },
+    {
+      "package": "Microsoft.WindowsTerminal",
+      "name": "Windows Terminal",
+      "category": "Utilities",
+      "description": "The modern console host used by Command Prompt and PowerShell tabs.",
+      "risk": "Caution",
+      "afterRemoval": "The legacy console host is used instead.",
+      "includedByDefault": false
+    },
+    {
+      "package": "Microsoft.WindowsCalculator",
+      "name": "Calculator",
+      "category": "Utilities",
+      "description": "The built-in calculator and unit converter.",
+      "risk": "Caution",
+      "includedByDefault": false
+    },
+    {
+      "package": "Microsoft.OneDriveSync",
+      "name": "OneDrive",
+      "category": "Cloud storage",
+      "description": "The OneDrive sync client. Only you know whether your files depend on it.",
+      "risk": "Caution",
+      "afterRemoval": "Files already synced stay on disk and in the cloud; syncing stops.",
+      "includedByDefault": false
+    },
+    {
+      "package": "Microsoft.Services.Store.Engagement",
+      "name": "Store engagement SDK",
+      "category": "Privacy",
+      "description": "A Microsoft telemetry and promotion SDK shipped with some Store packages.",
+      "risk": "Safe",
+      "includedByDefault": true
+    },
+    {
+      "package": "Microsoft.Advertising.Xaml",
+      "name": "Advertising SDK",
+      "category": "Privacy",
+      "description": "The advertising library used by some built-in Store apps.",
+      "risk": "Safe",
+      "includedByDefault": true
+    },
+    {
+      "package": "4DF9E0F8.Netflix",
+      "name": "Netflix",
+      "category": "Preinstalled third-party",
+      "description": "A preinstalled Netflix link that some manufacturers ship.",
+      "risk": "Safe",
+      "afterRemoval": "Netflix works normally in a browser.",
+      "includedByDefault": true
+    },
+    {
+      "package": "king.com.CandyCrushSaga",
+      "name": "Candy Crush Saga",
+      "category": "Preinstalled third-party",
+      "description": "A preinstalled advertisement-funded game.",
+      "risk": "Safe",
+      "includedByDefault": true
+    },
+    {
+      "package": "king.com.CandyCrushFriends",
+      "name": "Candy Crush Friends",
+      "category": "Preinstalled third-party",
+      "description": "A preinstalled advertisement-funded game.",
+      "risk": "Safe",
+      "includedByDefault": true
+    },
+    {
+      "package": "spotifyab.SpotifyMusic",
+      "name": "Spotify",
+      "category": "Preinstalled third-party",
+      "description": "A preinstalled Spotify link that starts with Windows.",
+      "risk": "Safe",
+      "afterRemoval": "Spotify can be installed from its website.",
+      "includedByDefault": true
+    },
+    {
+      "package": "Facebook.Facebook",
+      "name": "Facebook",
+      "category": "Preinstalled third-party",
+      "description": "A preinstalled Facebook link on some systems.",
+      "risk": "Safe",
+      "includedByDefault": true
+    },
+    {
+      "package": "Facebook.InstagramBeta",
+      "name": "Instagram",
+      "category": "Preinstalled third-party",
+      "description": "A preinstalled Instagram link on some systems.",
+      "risk": "Safe",
+      "includedByDefault": true
+    },
+    {
+      "package": "BytedancePte.Ltd.TikTok",
+      "name": "TikTok",
+      "category": "Preinstalled third-party",
+      "description": "A preinstalled TikTok link on some systems.",
+      "risk": "Safe",
+      "includedByDefault": true
+    },
+    {
+      "package": "AmazonVideo.PrimeVideo",
+      "name": "Prime Video",
+      "category": "Preinstalled third-party",
+      "description": "A preinstalled Amazon Prime Video link.",
+      "risk": "Safe",
+      "includedByDefault": true
+    },
+    {
+      "package": "Disney.37853FC22B2CE",
+      "name": "Disney+",
+      "category": "Preinstalled third-party",
+      "description": "A preinstalled Disney+ link.",
+      "risk": "Safe",
+      "includedByDefault": true
+    },
+    {
+      "package": "ROBLOXCORPORATION.ROBLOX",
+      "name": "Roblox",
+      "category": "Preinstalled third-party",
+      "description": "A preinstalled Roblox launcher on some systems.",
+      "risk": "Safe",
+      "includedByDefault": true
+    },
+    {
+      "package": "AdobeSystemsIncorporated.AdobePhotoshopExpress",
+      "name": "Adobe Photoshop Express",
+      "category": "Preinstalled third-party",
+      "description": "A preinstalled Adobe photo editor trial.",
+      "risk": "Safe",
+      "includedByDefault": true
+    }
+  ]
+}

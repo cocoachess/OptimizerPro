@@ -1,0 +1,114 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="using:OptimizerPro.App.Controls"
+             xmlns:views="using:OptimizerPro.App.Views"
+             x:Class="OptimizerPro.App.Views.DebloatView">
+
+  <Grid RowDefinitions="Auto,Auto,*,Auto">
+
+    <c:AsciiPanel Grid.Row="0" Title="preinstalled applications" Meta="{Binding SummaryText}" Margin="0,0,4,10">
+      <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+        <StackPanel Spacing="1">
+          <TextBlock Classes="head" Text="{Binding SelectedText}" />
+          <TextBlock Classes="tiny"
+                     Text="windows components, drivers, security tools and the store can never be removed." />
+        </StackPanel>
+
+        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">
+          <Button Content="[ recommended ]" Command="{Binding SelectRecommendedCommand}" />
+          <Button Content="[ none ]" Command="{Binding SelectNoneCommand}" />
+          <Button Content="[ rescan ]" Command="{Binding ScanCommand}" IsEnabled="{Binding IsIdle}" />
+          <Button Classes="primary" Content="[ remove selected ]" Command="{Binding RemoveSelectedCommand}"
+                  IsEnabled="{Binding IsIdle}" />
+          <Button Content="[ new users ]" Command="{Binding RemoveProvisionedCommand}"
+                  IsVisible="{Binding CanRemoveProvisioned}" IsEnabled="{Binding IsIdle}"
+                  ToolTip.Tip="{Binding ProvisionedExplanation}" />
+        </StackPanel>
+      </Grid>
+    </c:AsciiPanel>
+
+    <Grid Grid.Row="1" ColumnDefinitions="*,Auto" ColumnSpacing="8" Margin="0,0,4,10">
+      <TextBox Text="{Binding SearchText, Mode=TwoWay}" Watermark="search by name, category or publisher" />
+
+      <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">
+        <Button Classes="chip" Classes.selected="{Binding ShowKnownOnly}" Content="[ detected ]"
+                Command="{Binding ShowDetectedCommand}" />
+        <Button Classes="chip" Classes.selected="{Binding !ShowKnownOnly}" Content="[ all ]"
+                Command="{Binding ShowAllCommand}" />
+
+        <TextBlock Classes="tiny" Text="risk" VerticalAlignment="Center" Margin="8,0,2,0" />
+        <Button Classes="chip" Classes.selected="{Binding IsRiskAll}" Content="[ all ]"
+                Command="{Binding FilterRiskCommand}" CommandParameter="all" />
+        <Button Classes="chip" Classes.selected="{Binding IsRiskSafe}" Content="[ safe ]"
+                Command="{Binding FilterRiskCommand}" CommandParameter="safe" />
+        <Button Classes="chip" Classes.selected="{Binding IsRiskCaution}" Content="[ caution ]"
+                Command="{Binding FilterRiskCommand}" CommandParameter="caution" />
+      </StackPanel>
+    </Grid>
+
+    <c:AsciiPanel Grid.Row="2" Title="applications" Meta="{Binding Apps.Count}" Margin="0,0,4,0">
+      <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Spacing="2" Margin="0,0,8,0">
+
+          <TextBlock Classes="small" Text="application removal is only available on windows"
+                     IsVisible="{Binding !IsWindows}" />
+
+          <StackPanel Spacing="2" IsVisible="{Binding ShowEmptyState}">
+            <TextBlock Classes="head" Text="nothing matches this filter" />
+            <TextBlock Classes="small"
+                       Text="try the all filter, or search for a different name." />
+          </StackPanel>
+
+          <ItemsControl ItemsSource="{Binding Apps}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate>
+                <StackPanel Spacing="2" Margin="0,0,0,4">
+                  <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="8">
+                    <c:AsciiCheck IsChecked="{Binding IsSelected, Mode=TwoWay}" IsEnabled="{Binding CanRemove}"
+                                  VerticalAlignment="Top" />
+
+                    <StackPanel Grid.Column="1" Spacing="1">
+                      <StackPanel Orientation="Horizontal" Spacing="8">
+                        <TextBlock Classes="head" Text="{Binding Name}" />
+                        <c:RiskChip Level="{Binding Risk}" Note="{Binding RiskNote}" VerticalAlignment="Center" />
+                        <TextBlock Classes="tiny" Text="{Binding Category}" />
+                        <TextBlock Classes="tiny ok" Text="[ removed ]" IsVisible="{Binding IsRemoved}" />
+                      </StackPanel>
+                      <TextBlock Classes="small" Text="{Binding Description}" MaxLines="1"
+                                 TextTrimming="CharacterEllipsis" />
+                      <TextBlock Classes="tiny" Text="{Binding AfterRemovalText}" MaxLines="1"
+                                 TextTrimming="CharacterEllipsis" IsVisible="{Binding HasAfterRemoval}" />
+                      <TextBlock Classes="tiny error" Text="{Binding BlockedReason}" IsVisible="{Binding IsBlocked}" />
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="2" HorizontalAlignment="Right" MinWidth="76" Spacing="1">
+                      <TextBlock Classes="head" Text="{Binding SizeText}" HorizontalAlignment="Right" />
+                      <Button Content="[ remove ]" Command="{Binding RemoveCommand}" IsVisible="{Binding CanRemove}"
+                              HorizontalAlignment="Right" />
+                    </StackPanel>
+                  </Grid>
+                  <Rectangle Classes="dotted" Margin="26,3,0,0" />
+                </StackPanel>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </StackPanel>
+      </ScrollViewer>
+    </c:AsciiPanel>
+
+    <StackPanel Grid.Row="3">
+      <Border IsVisible="{Binding IsConfirmVisible}" Margin="0,10,4,0"
+              BorderBrush="{DynamicResource WarnBrush}" BorderThickness="1" Padding="10,8">
+        <StackPanel Spacing="6">
+          <TextBlock Classes="small warn" Text="{Binding ConfirmText}" />
+          <StackPanel Orientation="Horizontal" Spacing="4">
+            <Button Classes="primary" Content="[ remove them ]" Command="{Binding ConfirmRemoveCommand}" />
+            <Button Content="[ cancel ]" Command="{Binding CancelConfirmCommand}" />
+          </StackPanel>
+        </StackPanel>
+      </Border>
+      <views:StatusBar />
+    </StackPanel>
+
+  </Grid>
+</UserControl>

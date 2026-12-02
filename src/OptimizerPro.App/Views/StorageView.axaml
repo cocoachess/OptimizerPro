@@ -1,0 +1,117 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="using:OptimizerPro.App.Controls"
+             xmlns:m="using:OptimizerPro.Core.Models"
+             xmlns:views="using:OptimizerPro.App.Views"
+             x:Class="OptimizerPro.App.Views.StorageView">
+
+  <Grid RowDefinitions="Auto,*,Auto">
+
+    <c:AsciiPanel Grid.Row="0" Title="disk usage" Meta="{Binding MediaText}" Margin="0,0,4,10">
+      <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12" RowDefinitions="Auto,Auto">
+        <StackPanel Orientation="Horizontal" Spacing="8">
+          <ItemsControl ItemsSource="{Binding Drives}">
+            <ItemsControl.ItemsPanel>
+              <ItemsPanelTemplate>
+                <StackPanel Orientation="Horizontal" Spacing="4" />
+              </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+              <DataTemplate>
+                <Button Command="{Binding SelectCommand}"
+                        Classes="chip"
+                        Classes.selected="{Binding IsSelected}"
+                        Content="{Binding Label}" />
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+          <TextBlock Classes="small" Text="{Binding DriveDetailText}" VerticalAlignment="Center" />
+        </StackPanel>
+
+        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">
+          <Button Content="[ analyse again ]" Command="{Binding AnalyzeCommand}" IsEnabled="{Binding IsIdle}" />
+          <Button Classes="primary" Content="[ windows optimisation ]" Command="{Binding OptimizeCommand}"
+                  IsEnabled="{Binding IsIdle}" />
+          <c:RiskChip Level="{x:Static m:RiskLevel.Caution}" Note="takes minutes" VerticalAlignment="Center" />
+        </StackPanel>
+
+        <StackPanel Grid.Row="1" Grid.ColumnSpan="2" Orientation="Horizontal" Spacing="14" Margin="0,4,0,0">
+          <TextBlock Classes="tiny" Text="{Binding TotalText}" />
+          <TextBlock Classes="tiny" Text="{Binding FilesText}" />
+          <TextBlock Classes="tiny" Text="{Binding ProgressText}" IsVisible="{Binding IsBusy}" />
+        </StackPanel>
+      </Grid>
+    </c:AsciiPanel>
+
+    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Margin="0,0,4,0">
+      <StackPanel Spacing="10">
+
+        <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+
+          <c:AsciiPanel Grid.Column="0" Title="largest folders">
+            <ItemsControl ItemsSource="{Binding Folders}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                  <Grid ColumnDefinitions="*,Auto" Margin="{Binding Indent}" ColumnSpacing="8">
+                    <StackPanel Spacing="1" VerticalAlignment="Center">
+                      <TextBlock Classes="small" Text="{Binding Name}" TextTrimming="CharacterEllipsis" MaxLines="1" />
+                      <c:AsciiBar Value="{Binding Share}" Cells="24" FilledGlyph="=" EmptyGlyph="." />
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Right"
+                                MinWidth="72">
+                      <TextBlock Classes="small" Text="{Binding SizeText}" HorizontalAlignment="Right" />
+                      <TextBlock Classes="tiny" Text="{Binding DetailText}" HorizontalAlignment="Right"
+                                 MaxLines="1" TextTrimming="CharacterEllipsis" />
+                    </StackPanel>
+                  </Grid>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </c:AsciiPanel>
+
+          <c:AsciiPanel Grid.Column="1" Title="large files" Meta="&gt; 100 MB">
+            <StackPanel Spacing="2">
+              <TextBlock Classes="tiny" Text="read only - nothing is deleted from here" />
+              <ItemsControl ItemsSource="{Binding LargeFiles}">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate>
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8" Margin="0,1,0,1">
+                      <StackPanel Spacing="0">
+                        <TextBlock Classes="small" Text="{Binding Name}" TextTrimming="CharacterEllipsis" MaxLines="1" />
+                        <TextBlock Classes="tiny" Text="{Binding Directory}" TextTrimming="CharacterEllipsis"
+                                   MaxLines="1" />
+                      </StackPanel>
+                      <StackPanel Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Center">
+                        <TextBlock Classes="small" Text="{Binding SizeText}" HorizontalAlignment="Right" />
+                        <TextBlock Classes="tiny" Text="{Binding AgeText}" HorizontalAlignment="Right" />
+                      </StackPanel>
+                    </Grid>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </StackPanel>
+          </c:AsciiPanel>
+
+        </Grid>
+
+        <TextBlock Classes="tiny" Text="{Binding Explanation}" MaxLines="2" TextTrimming="CharacterEllipsis" />
+
+      </StackPanel>
+    </ScrollViewer>
+
+    <StackPanel Grid.Row="2">
+      <Border IsVisible="{Binding IsConfirmVisible}" Margin="0,10,4,0"
+              BorderBrush="{DynamicResource WarnBrush}" BorderThickness="1" Padding="10,8">
+        <StackPanel Spacing="6">
+          <TextBlock Classes="small warn" Text="{Binding ConfirmText}" />
+          <StackPanel Orientation="Horizontal" Spacing="4">
+            <Button Classes="primary" Content="[ start ]" Command="{Binding ConfirmOptimizeCommand}" />
+            <Button Content="[ cancel ]" Command="{Binding CancelConfirmCommand}" />
+          </StackPanel>
+        </StackPanel>
+      </Border>
+      <views:StatusBar />
+    </StackPanel>
+
+  </Grid>
+</UserControl>

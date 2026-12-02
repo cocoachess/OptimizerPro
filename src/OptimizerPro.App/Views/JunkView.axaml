@@ -1,0 +1,82 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="using:OptimizerPro.App.Controls"
+             xmlns:views="using:OptimizerPro.App.Views"
+             x:Class="OptimizerPro.App.Views.JunkView">
+
+  <Grid RowDefinitions="Auto,*,Auto">
+
+    <c:AsciiPanel Grid.Row="0" Title="disposable files" Meta="{Binding FoundSizeText}" Margin="0,0,4,10">
+      <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="14">
+        <StackPanel>
+          <TextBlock Classes="label" Text="selected" />
+          <TextBlock Classes="display" Text="{Binding SelectedSizeText}" />
+        </StackPanel>
+
+        <TextBlock Grid.Column="1" Classes="tiny" VerticalAlignment="Center"
+                   Text="nothing is deleted until you press remove selected." />
+
+        <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">
+          <Button Content="[ select safe ]" Command="{Binding SelectSafeCommand}" />
+          <Button Content="[ none ]" Command="{Binding SelectNoneCommand}" />
+          <Button Content="[ rescan ]" Command="{Binding ScanCommand}" IsEnabled="{Binding IsIdle}" />
+          <Button Classes="primary" Content="[ remove selected ]" Command="{Binding CleanCommand}"
+                  IsEnabled="{Binding IsIdle}" />
+        </StackPanel>
+      </Grid>
+    </c:AsciiPanel>
+
+    <c:AsciiPanel Grid.Row="1" Title="categories" Meta="{Binding Categories.Count}">
+      <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <ItemsControl ItemsSource="{Binding Categories}" Margin="0,0,26,0">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate>
+              <StackPanel Spacing="2" Margin="0,0,0,4">
+                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="8">
+                  <c:AsciiCheck IsChecked="{Binding IsSelected, Mode=TwoWay}"
+                                IsEnabled="{Binding !IsSkipped}" VerticalAlignment="Top" />
+
+                  <StackPanel Grid.Column="1" Spacing="1">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                      <TextBlock Classes="head" Text="{Binding Name}" />
+                      <c:RiskChip Level="{Binding Risk}" Note="{Binding RiskNote}" VerticalAlignment="Center" />
+                      <TextBlock Classes="tiny" Text="[admin]" IsVisible="{Binding RequiresAdmin}" />
+                    </StackPanel>
+                    <TextBlock Classes="small" Text="{Binding Description}" MaxLines="1"
+                               TextTrimming="CharacterEllipsis" />
+                    <TextBlock Classes="tiny" Text="{Binding WhatItTouches}" MaxLines="1"
+                               TextTrimming="CharacterEllipsis" />
+                    <TextBlock Classes="tiny warn" Text="{Binding Warning}" IsVisible="{Binding HasWarning}" />
+                  </StackPanel>
+
+                  <StackPanel Grid.Column="2" HorizontalAlignment="Right" MinWidth="80" Spacing="1">
+                    <TextBlock Classes="head" Text="{Binding SizeText}" HorizontalAlignment="Right" />
+                    <TextBlock Classes="tiny" Text="{Binding FileCountText}" HorizontalAlignment="Right" />
+                  </StackPanel>
+                </Grid>
+                <Rectangle Classes="dotted" Margin="26,3,0,0" />
+              </StackPanel>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </ScrollViewer>
+    </c:AsciiPanel>
+
+    <StackPanel Grid.Row="2">
+      <Border IsVisible="{Binding IsConfirmVisible}" Margin="0,10,4,0"
+              BorderBrush="{DynamicResource WarnBrush}" BorderThickness="1" Padding="10,8">
+        <StackPanel Spacing="6">
+          <TextBlock Classes="small warn" Text="{Binding ConfirmText}" />
+          <StackPanel Orientation="Horizontal" Spacing="4">
+            <Button Classes="primary" Content="[ yes, continue ]" Command="{Binding ConfirmCleanCommand}" />
+            <Button Content="[ cancel ]" Command="{Binding CancelConfirmCommand}" />
+          </StackPanel>
+        </StackPanel>
+      </Border>
+      <views:StatusBar />
+      <TextBlock Classes="tiny" Text="{Binding SafetyNote}" Margin="0,8,0,0" MaxLines="2"
+                 TextTrimming="CharacterEllipsis" />
+    </StackPanel>
+
+  </Grid>
+</UserControl>

@@ -1,0 +1,180 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="using:OptimizerPro.App.Controls"
+             xmlns:views="using:OptimizerPro.App.Views"
+             x:Class="OptimizerPro.App.Views.DashboardView">
+
+  <ScrollViewer VerticalScrollBarVisibility="Auto">
+    <StackPanel Spacing="10" Margin="0,0,4,8">
+
+      <!-- live metrics -->
+      <Grid ColumnDefinitions="*,*,*,*" ColumnSpacing="10">
+
+        <c:AsciiPanel Grid.Column="0" Title="cpu">
+          <StackPanel Spacing="4">
+            <TextBlock Classes="value" Text="{Binding Snapshot.CpuText}" />
+            <c:AsciiBar Value="{Binding Snapshot.CpuFraction}" Cells="14" />
+            <TextBlock Classes="tiny" Text="{Binding Snapshot.ProcessCount, StringFormat='{}{0} processes'}" />
+          </StackPanel>
+        </c:AsciiPanel>
+
+        <c:AsciiPanel Grid.Column="1" Title="memory">
+          <StackPanel Spacing="4">
+            <TextBlock Classes="value" Text="{Binding Snapshot.MemoryText}" />
+            <c:AsciiBar Value="{Binding Snapshot.MemoryFraction}" Cells="14" />
+            <TextBlock Classes="tiny" Text="{Binding Snapshot.MemoryDetail}" />
+          </StackPanel>
+        </c:AsciiPanel>
+
+        <c:AsciiPanel Grid.Column="2" Title="disk">
+          <StackPanel Spacing="4">
+            <TextBlock Classes="value" Text="{Binding Snapshot.DiskText}" />
+            <c:AsciiBar Value="{Binding Snapshot.DiskFraction}" Cells="14" />
+            <TextBlock Classes="tiny" Text="{Binding Snapshot.DiskDetail}" />
+          </StackPanel>
+        </c:AsciiPanel>
+
+        <c:AsciiPanel Grid.Column="3" Title="host">
+          <StackPanel Spacing="4">
+            <TextBlock Classes="small" Text="{Binding Device.SupportStatus}" FontWeight="Bold" />
+            <TextBlock Classes="tiny" Text="{Binding DeviceDetailLine}" MaxLines="2" />
+            <TextBlock Classes="tiny" Text="offline · no account · no telemetry" />
+          </StackPanel>
+        </c:AsciiPanel>
+
+      </Grid>
+
+      <!-- one-click -->
+      <c:AsciiPanel Title="one-click optimisation" Meta="{Binding ReclaimableCaption}">
+        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="14">
+
+          <StackPanel>
+            <TextBlock Classes="label" Text="reclaimable now" />
+            <TextBlock Classes="display" Text="{Binding ReclaimableText}" />
+          </StackPanel>
+
+          <TextBlock Grid.Column="1" Classes="tiny" VerticalAlignment="Center"
+                     Text="nothing is removed until you review the plan on this page." />
+
+          <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">
+            <Button Content="[ refresh ]" Command="{Binding RefreshCommand}" IsEnabled="{Binding CanInteract}" />
+            <Button Classes="primary" Content="[ optimise now ]" Command="{Binding PrepareCommand}"
+                    IsEnabled="{Binding CanInteract}" />
+          </StackPanel>
+
+        </Grid>
+      </c:AsciiPanel>
+
+      <StackPanel Spacing="4" IsVisible="{Binding IsProgressVisible}">
+        <c:AsciiBar Value="{Binding ProgressFraction}" Cells="40" />
+        <TextBlock Classes="tiny" Text="{Binding ProgressText}" />
+      </StackPanel>
+
+      <TextBlock Classes="small" Text="{Binding LastRunSummary}" IsVisible="{Binding HasLastRun}" />
+
+      <!-- review sheet -->
+      <c:AsciiPanel Title="review before applying" Meta="{Binding ReviewSummary}"
+                    IsVisible="{Binding IsReviewVisible}">
+        <StackPanel Spacing="6">
+
+          <TextBlock Classes="tiny" Text="nothing has been changed yet - untick anything you do not want" />
+
+          <ItemsControl ItemsSource="{Binding PlanItems}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate>
+                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="8" Margin="0,1,0,3">
+                  <c:AsciiCheck IsChecked="{Binding Included, Mode=TwoWay}" VerticalAlignment="Top" />
+                  <StackPanel Grid.Column="1" Spacing="1">
+                    <TextBlock Classes="head" Text="{Binding Title}" />
+                    <TextBlock Classes="tiny" Text="{Binding Detail}" MaxLines="1"
+                               TextTrimming="CharacterEllipsis" />
+                    <TextBlock Classes="tiny warn" Text="{Binding Warning}" Margin="0,1,0,0"
+                               IsVisible="{Binding Warning, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                  </StackPanel>
+                  <StackPanel Grid.Column="2" HorizontalAlignment="Right" Spacing="2" MinWidth="118">
+                    <TextBlock Classes="small" Text="{Binding SizeText}" HorizontalAlignment="Right" />
+                    <c:RiskChip Level="{Binding Risk}" Note="{Binding RiskNote}" HorizontalAlignment="Right" />
+                  </StackPanel>
+                </Grid>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+
+          <StackPanel Orientation="Horizontal" Spacing="4">
+            <Button Classes="primary" Content="[ apply these changes ]" Command="{Binding ApplyCommand}"
+                    IsEnabled="{Binding CanInteract}" />
+            <Button Content="[ cancel ]" Command="{Binding CancelCommand}" />
+          </StackPanel>
+
+        </StackPanel>
+      </c:AsciiPanel>
+
+      <!-- facts and recent activity -->
+      <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+
+        <c:AsciiPanel Grid.Column="0" Title="what this pc is running">
+          <StackPanel Spacing="5">
+
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+              <StackPanel>
+                <TextBlock Classes="small" Text="startup programs" />
+                <TextBlock Classes="tiny" Text="{Binding FactStartup}" />
+              </StackPanel>
+              <Button Grid.Column="1" Content="[ review ]" Command="{Binding OpenStartupCommand}"
+                      VerticalAlignment="Center" />
+            </Grid>
+
+            <Rectangle Classes="dotted" />
+
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+              <StackPanel>
+                <TextBlock Classes="small" Text="optional services running" />
+                <TextBlock Classes="tiny" Text="{Binding FactServices}" />
+              </StackPanel>
+              <Button Grid.Column="1" Content="[ review ]" Command="{Binding OpenPerformanceCommand}"
+                      VerticalAlignment="Center" />
+            </Grid>
+
+            <Rectangle Classes="dotted" />
+
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+              <StackPanel>
+                <TextBlock Classes="small" Text="preinstalled apps detected" />
+                <TextBlock Classes="tiny" Text="{Binding FactApps}" />
+              </StackPanel>
+              <Button Grid.Column="1" Content="[ review ]" Command="{Binding OpenDebloatCommand}"
+                      VerticalAlignment="Center" />
+            </Grid>
+
+          </StackPanel>
+        </c:AsciiPanel>
+
+        <c:AsciiPanel Grid.Column="1" Title="recent changes">
+          <StackPanel Spacing="5">
+
+            <Grid ColumnDefinitions="*,Auto">
+              <TextBlock Classes="tiny" Text="no changes recorded yet"
+                         IsVisible="{Binding !RecentChanges.Count}" />
+              <Button Grid.Column="1" Content="[ history ]" Command="{Binding OpenHistoryCommand}" />
+            </Grid>
+
+            <ItemsControl ItemsSource="{Binding RecentChanges}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                  <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8" Margin="0,1,0,1">
+                    <TextBlock Text="{Binding Title}" Classes="small" TextTrimming="CharacterEllipsis" MaxLines="1" />
+                    <TextBlock Grid.Column="1" Text="{Binding TimeText}" Classes="tiny" />
+                  </Grid>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+          </StackPanel>
+        </c:AsciiPanel>
+
+      </Grid>
+
+      <views:StatusBar />
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

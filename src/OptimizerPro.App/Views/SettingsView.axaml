@@ -1,0 +1,157 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="using:OptimizerPro.App.Controls"
+             xmlns:m="using:OptimizerPro.Core.Models"
+             xmlns:views="using:OptimizerPro.App.Views"
+             x:Class="OptimizerPro.App.Views.SettingsView">
+
+  <ScrollViewer VerticalScrollBarVisibility="Auto">
+    <StackPanel Spacing="10" Margin="0,0,4,8">
+
+      <c:AsciiPanel Title="appearance">
+        <StackPanel Orientation="Horizontal" Spacing="4">
+          <Button Classes="chip" Classes.selected="{Binding IsSystemTheme}" Content="[ system ]"
+                  Command="{Binding SetThemeCommand}" CommandParameter="System" />
+          <Button Classes="chip" Classes.selected="{Binding IsLightTheme}" Content="[ light ]"
+                  Command="{Binding SetThemeCommand}" CommandParameter="Light" />
+          <Button Classes="chip" Classes.selected="{Binding IsDarkTheme}" Content="[ dark ]"
+                  Command="{Binding SetThemeCommand}" CommandParameter="Dark" />
+          <TextBlock Classes="tiny" Text="{Binding ThemeValue, StringFormat='current: {0}'}"
+                     VerticalAlignment="Center" Margin="8,0,0,0" />
+        </StackPanel>
+      </c:AsciiPanel>
+
+      <c:AsciiPanel Title="one-click optimisation">
+        <StackPanel Spacing="6">
+          <TextBlock Classes="tiny"
+                     Text="choose what the optimise button includes - you still review every step before it runs." />
+
+          <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10">
+            <c:AsciiCheck IsChecked="{Binding CleanJunk, Mode=TwoWay}" VerticalAlignment="Top" />
+            <StackPanel Grid.Column="1">
+              <TextBlock Classes="head" Text="clean disposable files" />
+              <TextBlock Classes="tiny" Text="temp files, update cache, thumbnails, crash dumps, browser caches." />
+            </StackPanel>
+            <c:RiskChip Grid.Column="2" Level="{x:Static m:RiskLevel.Safe}" Note="regenerated"
+                        VerticalAlignment="Center" />
+          </Grid>
+
+          <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10">
+            <c:AsciiCheck IsChecked="{Binding DisableOptionalServices, Mode=TwoWay}" VerticalAlignment="Top" />
+            <StackPanel Grid.Column="1">
+              <TextBlock Classes="head" Text="disable telemetry services" />
+              <TextBlock Classes="tiny" Text="only services the catalogue marks safe; needs administrator." />
+            </StackPanel>
+            <c:RiskChip Grid.Column="2" Level="{x:Static m:RiskLevel.Safe}" Note="reversible"
+                        VerticalAlignment="Center" />
+          </Grid>
+
+          <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10">
+            <c:AsciiCheck IsChecked="{Binding DisableOptionalTasks, Mode=TwoWay}" VerticalAlignment="Top" />
+            <StackPanel Grid.Column="1">
+              <TextBlock Classes="head" Text="disable optional scheduled tasks" />
+              <TextBlock Classes="tiny" Text="telemetry and feedback tasks windows does not need." />
+            </StackPanel>
+            <c:RiskChip Grid.Column="2" Level="{x:Static m:RiskLevel.Safe}" Note="reversible"
+                        VerticalAlignment="Center" />
+          </Grid>
+
+          <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10">
+            <c:AsciiCheck IsChecked="{Binding TrimStartup, Mode=TwoWay}" VerticalAlignment="Top" />
+            <StackPanel Grid.Column="1">
+              <TextBlock Classes="head" Text="turn off optional startup programs" />
+              <TextBlock Classes="tiny" Text="only well-known entries such as discord, spotify or steam." />
+            </StackPanel>
+            <c:RiskChip Grid.Column="2" Level="{x:Static m:RiskLevel.Caution}" Note="check the list"
+                        VerticalAlignment="Center" />
+          </Grid>
+
+          <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10">
+            <c:AsciiCheck IsChecked="{Binding RemoveBloatware, Mode=TwoWay}" VerticalAlignment="Top" />
+            <StackPanel Grid.Column="1">
+              <TextBlock Classes="head" Text="remove preinstalled applications" />
+              <TextBlock Classes="tiny" Text="off by default: removal is permanent, review it on the debloat page." />
+            </StackPanel>
+            <c:RiskChip Grid.Column="2" Level="{x:Static m:RiskLevel.Caution}" Note="permanent"
+                        VerticalAlignment="Center" />
+          </Grid>
+
+          <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10">
+            <c:AsciiCheck IsChecked="{Binding StorageMaintenance, Mode=TwoWay}" VerticalAlignment="Top" />
+            <StackPanel Grid.Column="1">
+              <TextBlock Classes="head" Text="run windows storage optimisation" />
+              <TextBlock Classes="tiny" Text="optimize-volume: retrim on ssds, defragmentation on hard disks." />
+            </StackPanel>
+            <c:RiskChip Grid.Column="2" Level="{x:Static m:RiskLevel.Caution}" Note="takes minutes"
+                        VerticalAlignment="Center" />
+          </Grid>
+        </StackPanel>
+      </c:AsciiPanel>
+
+      <c:AsciiPanel Title="safety">
+        <StackPanel Spacing="6">
+          <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10">
+            <c:AsciiCheck IsChecked="{Binding CreateRestorePoint, Mode=TwoWay}" VerticalAlignment="Top" />
+            <StackPanel Grid.Column="1">
+              <TextBlock Classes="head" Text="create a restore point first" />
+              <TextBlock Classes="tiny" Text="before the first change of a session, when administrator rights are available." />
+            </StackPanel>
+            <c:RiskChip Grid.Column="2" Level="{x:Static m:RiskLevel.Safe}" Note="recommended"
+                        VerticalAlignment="Center" />
+          </Grid>
+
+          <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10">
+            <c:AsciiCheck IsChecked="{Binding ConfirmDestructive, Mode=TwoWay}" VerticalAlignment="Top" />
+            <StackPanel Grid.Column="1">
+              <TextBlock Classes="head" Text="confirm irreversible actions" />
+              <TextBlock Classes="tiny" Text="ask again before emptying the bin or removing applications." />
+            </StackPanel>
+            <c:RiskChip Grid.Column="2" Level="{x:Static m:RiskLevel.Safe}" Note="recommended"
+                        VerticalAlignment="Center" />
+          </Grid>
+
+          <Rectangle Classes="dotted" Margin="0,4,0,2" />
+          <TextBlock Classes="small" Text="{Binding SafetyText}" MaxLines="3" TextTrimming="CharacterEllipsis" />
+        </StackPanel>
+      </c:AsciiPanel>
+
+      <c:AsciiPanel Title="permissions">
+        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+          <StackPanel Spacing="1">
+            <TextBlock Classes="small" Text="{Binding ElevationText}" MaxLines="2" TextTrimming="CharacterEllipsis" />
+            <TextBlock Classes="tiny ok" Text="[ administrator ]" IsVisible="{Binding IsElevated}" />
+          </StackPanel>
+          <Button Grid.Column="1" Content="[ restart as administrator ]"
+                  Command="{Binding ElevateCommand}" IsVisible="{Binding CanElevate}" VerticalAlignment="Center" />
+        </Grid>
+      </c:AsciiPanel>
+
+      <c:AsciiPanel Title="shortcut">
+        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+          <StackPanel Spacing="1">
+            <TextBlock Classes="small" Text="put optimiserpro on the desktop" />
+            <TextBlock Classes="tiny" Text="points at this executable and its icon; deleting the shortcut removes nothing else." />
+          </StackPanel>
+          <Button Grid.Column="1" Content="[ create desktop shortcut ]"
+                  Command="{Binding CreateShortcutCommand}" IsEnabled="{Binding IsIdle}"
+                  VerticalAlignment="Center" />
+        </Grid>
+      </c:AsciiPanel>
+
+      <c:AsciiPanel Title="privacy">
+        <StackPanel Spacing="4">
+          <TextBlock Classes="small" Text="{Binding PrivacyText}" MaxLines="3" TextTrimming="CharacterEllipsis" />
+          <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="8">
+            <TextBlock Classes="label" Text="local" VerticalAlignment="Center" />
+            <TextBlock Grid.Column="1" Classes="tiny" Text="{Binding DataFolder}" VerticalAlignment="Center" />
+            <Button Grid.Column="2" Content="[ open ]" Command="{Binding OpenDataFolderCommand}" />
+          </Grid>
+        </StackPanel>
+      </c:AsciiPanel>
+
+      <TextBlock Classes="tiny" Text="{Binding VersionText}" />
+
+      <views:StatusBar />
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

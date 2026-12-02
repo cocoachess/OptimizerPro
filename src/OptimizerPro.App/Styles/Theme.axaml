@@ -1,0 +1,367 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:c="using:OptimizerPro.App.Controls">
+
+  <Styles.Resources>
+    <ResourceDictionary>
+
+      <FontFamily x:Key="MonoFont">Cascadia Mono, Consolas, DejaVu Sans Mono, Menlo, monospace</FontFamily>
+
+      <ResourceDictionary.ThemeDictionaries>
+
+        <!-- Terminal: near-black screen, phosphor text. -->
+        <ResourceDictionary x:Key="Dark">
+          <SolidColorBrush x:Key="ScreenBrush" Color="#0A0B0A" />
+          <SolidColorBrush x:Key="PanelBrush" Color="#0E100E" />
+          <SolidColorBrush x:Key="RaisedBrush" Color="#151815" />
+          <SolidColorBrush x:Key="LineBrush" Color="#2A2E28" />
+          <SolidColorBrush x:Key="LineBrightBrush" Color="#3E443B" />
+          <SolidColorBrush x:Key="InkBrush" Color="#D2D6CB" />
+          <SolidColorBrush x:Key="InkDimBrush" Color="#8B9186" />
+          <SolidColorBrush x:Key="InkFaintBrush" Color="#5D635A" />
+          <SolidColorBrush x:Key="AccentBrush" Color="#8FD98F" />
+          <SolidColorBrush x:Key="AccentInkBrush" Color="#0A0B0A" />
+          <SolidColorBrush x:Key="OkBrush" Color="#8FD98F" />
+          <SolidColorBrush x:Key="WarnBrush" Color="#E0C07A" />
+          <SolidColorBrush x:Key="ErrorBrush" Color="#E89090" />
+        </ResourceDictionary>
+
+        <!-- Paper: a printed character-cell console. -->
+        <ResourceDictionary x:Key="Light">
+          <SolidColorBrush x:Key="ScreenBrush" Color="#F3F1E9" />
+          <SolidColorBrush x:Key="PanelBrush" Color="#FBFAF5" />
+          <SolidColorBrush x:Key="RaisedBrush" Color="#E9E6DB" />
+          <SolidColorBrush x:Key="LineBrush" Color="#C9C5B6" />
+          <SolidColorBrush x:Key="LineBrightBrush" Color="#A8A492" />
+          <SolidColorBrush x:Key="InkBrush" Color="#1B1D19" />
+          <SolidColorBrush x:Key="InkDimBrush" Color="#5E6157" />
+          <SolidColorBrush x:Key="InkFaintBrush" Color="#8A8C80" />
+          <SolidColorBrush x:Key="AccentBrush" Color="#1D6B42" />
+          <SolidColorBrush x:Key="AccentInkBrush" Color="#FBFAF5" />
+          <SolidColorBrush x:Key="OkBrush" Color="#1D6B42" />
+          <SolidColorBrush x:Key="WarnBrush" Color="#8A5B00" />
+          <SolidColorBrush x:Key="ErrorBrush" Color="#A3392B" />
+        </ResourceDictionary>
+
+      </ResourceDictionary.ThemeDictionaries>
+
+      <!-- panel and checkbox templates live in resources so they resolve implicitly -->
+
+        <ControlTheme x:Key="{x:Type c:AsciiPanel}" TargetType="c:AsciiPanel">
+          <Setter Property="Padding" Value="14,10,14,12" />
+          <Setter Property="Margin" Value="0" />
+          <Setter Property="Template">
+            <ControlTemplate>
+              <Border Background="{TemplateBinding Background}">
+                <Grid RowDefinitions="14,*,14">
+
+                  <!-- top border: ┌─ title ────────────────┐ -->
+                  <Grid Grid.Row="0" ColumnDefinitions="Auto,Auto,*,Auto,Auto,Auto">
+                    <TextBlock Classes="frame" Text="┌─" />
+                    <TextBlock Grid.Column="1" Classes="frameTitle" Text="{TemplateBinding Title}"
+                               IsVisible="{TemplateBinding HasTitle}" Margin="4,0,6,0" />
+                    <Rectangle Grid.Column="2" Classes="rule" Margin="0,0,6,0" />
+                    <TextBlock Grid.Column="3" Classes="frame" Text="{TemplateBinding Meta}"
+                               IsVisible="{TemplateBinding HasMeta}" Margin="0,0,6,0" FontSize="10.5"
+                               Foreground="{DynamicResource InkFaintBrush}" />
+                    <TextBlock Grid.Column="4" Classes="frame" Text="──┐" />
+                  </Grid>
+
+                  <!-- body with hairline sides -->
+                  <Border Grid.Row="1" BorderBrush="{DynamicResource LineBrightBrush}" BorderThickness="1,0,1,0"
+                          Padding="{TemplateBinding Padding}">
+                    <ContentPresenter Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" />
+                  </Border>
+
+                  <!-- bottom border: └──────────────────────┘ -->
+                  <Grid Grid.Row="2" ColumnDefinitions="Auto,*,Auto">
+                    <TextBlock Classes="frame" Text="└" />
+                    <Rectangle Grid.Column="1" Classes="rule" />
+                    <TextBlock Grid.Column="2" Classes="frame" Text="──┘" />
+                  </Grid>
+
+                </Grid>
+              </Border>
+            </ControlTemplate>
+          </Setter>
+        </ControlTheme>
+
+        <ControlTheme x:Key="{x:Type c:RiskChip}" TargetType="c:RiskChip">
+          <Setter Property="Template">
+            <ControlTemplate>
+              <StackPanel Orientation="Horizontal" Spacing="5">
+                <TextBlock Text="{TemplateBinding Display}"
+                           FontSize="11"
+                           FontWeight="Bold"
+                           VerticalAlignment="Center"
+                           Foreground="{TemplateBinding Foreground}" />
+                <TextBlock Text="{TemplateBinding Note}"
+                           IsVisible="{TemplateBinding HasNote}"
+                           Classes="tiny"
+                           VerticalAlignment="Center" />
+              </StackPanel>
+            </ControlTemplate>
+          </Setter>
+        </ControlTheme>
+
+        <ControlTheme x:Key="{x:Type c:AsciiCheck}" TargetType="c:AsciiCheck">
+          <Setter Property="Template">
+            <ControlTemplate>
+              <Border Background="Transparent" Padding="2,1">
+                <TextBlock Text="{TemplateBinding Display}"
+                           FontWeight="Bold"
+                           Foreground="{TemplateBinding Foreground}" />
+              </Border>
+            </ControlTemplate>
+          </Setter>
+          <Setter Property="Foreground" Value="{DynamicResource InkFaintBrush}" />
+          <Setter Property="Cursor" Value="Hand" />
+        </ControlTheme>
+    </ResourceDictionary>
+  </Styles.Resources>
+
+  <!-- ── text ───────────────────────────────────────────────────────────── -->
+  <Style Selector="TextBlock">
+    <Setter Property="FontFamily" Value="{StaticResource MonoFont}" />
+    <Setter Property="FontSize" Value="12" />
+    <Setter Property="Foreground" Value="{DynamicResource InkBrush}" />
+    <Setter Property="TextWrapping" Value="Wrap" />
+    <Setter Property="LineHeight" Value="17" />
+  </Style>
+
+  <!-- Hierarchy comes from weight and colour, never from size. -->
+  <Style Selector="TextBlock.title">
+    <Setter Property="FontSize" Value="15" />
+    <Setter Property="LineHeight" Value="21" />
+    <Setter Property="FontWeight" Value="Bold" />
+    <Setter Property="LetterSpacing" Value="0.5" />
+  </Style>
+
+  <Style Selector="TextBlock.head">
+    <Setter Property="FontSize" Value="12" />
+    <Setter Property="LineHeight" Value="17" />
+    <Setter Property="FontWeight" Value="Bold" />
+    <Setter Property="Foreground" Value="{DynamicResource InkBrush}" />
+  </Style>
+
+  <Style Selector="TextBlock.body">
+    <Setter Property="Foreground" Value="{DynamicResource InkDimBrush}" />
+  </Style>
+
+  <Style Selector="TextBlock.small">
+    <Setter Property="Foreground" Value="{DynamicResource InkDimBrush}" />
+  </Style>
+
+  <Style Selector="TextBlock.tiny">
+    <Setter Property="FontSize" Value="11" />
+    <Setter Property="LineHeight" Value="15" />
+    <Setter Property="Foreground" Value="{DynamicResource InkFaintBrush}" />
+  </Style>
+
+  <Style Selector="TextBlock.label">
+    <Setter Property="FontSize" Value="10.5" />
+    <Setter Property="Foreground" Value="{DynamicResource InkFaintBrush}" />
+    <Setter Property="LetterSpacing" Value="0.8" />
+  </Style>
+
+  <Style Selector="TextBlock.value">
+    <Setter Property="FontSize" Value="20" />
+    <Setter Property="LineHeight" Value="26" />
+    <Setter Property="FontWeight" Value="Bold" />
+  </Style>
+
+  <Style Selector="TextBlock.display">
+    <Setter Property="FontSize" Value="26" />
+    <Setter Property="LineHeight" Value="32" />
+    <Setter Property="FontWeight" Value="Bold" />
+    <Setter Property="Foreground" Value="{DynamicResource AccentBrush}" />
+  </Style>
+
+  <Style Selector="TextBlock.accent">
+    <Setter Property="Foreground" Value="{DynamicResource AccentBrush}" />
+  </Style>
+
+  <Style Selector="TextBlock.ok">
+    <Setter Property="Foreground" Value="{DynamicResource OkBrush}" />
+  </Style>
+
+  <Style Selector="TextBlock.warn">
+    <Setter Property="Foreground" Value="{DynamicResource WarnBrush}" />
+  </Style>
+
+  <Style Selector="TextBlock.error">
+    <Setter Property="Foreground" Value="{DynamicResource ErrorBrush}" />
+  </Style>
+
+  <Style Selector="TextBlock.faint">
+    <Setter Property="Foreground" Value="{DynamicResource InkFaintBrush}" />
+  </Style>
+
+  <Style Selector="TextBlock.marker">
+    <Setter Property="Foreground" Value="{DynamicResource AccentBrush}" />
+    <Setter Property="FontWeight" Value="Bold" />
+  </Style>
+
+  <!-- ── frame glyphs ───────────────────────────────────────────────────── -->
+  <Style Selector="TextBlock.frame">
+    <Setter Property="Foreground" Value="{DynamicResource LineBrightBrush}" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+
+  <Style Selector="TextBlock.frameTitle">
+    <Setter Property="Foreground" Value="{DynamicResource InkDimBrush}" />
+    <Setter Property="FontSize" Value="10.5" />
+    <Setter Property="LetterSpacing" Value="1.2" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+
+  <!-- Hairlines and dotted rules. -->
+  <Style Selector="Rectangle.rule">
+    <Setter Property="Height" Value="1" />
+    <Setter Property="Fill" Value="{DynamicResource LineBrush}" />
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+
+  <Style Selector="Rectangle.dotted">
+    <Setter Property="Height" Value="1" />
+    <Setter Property="Fill" Value="{DynamicResource LineBrush}" />
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+
+
+  <!-- ── buttons: [ label ] ─────────────────────────────────────────────── -->
+  <Style Selector="Button">
+    <Setter Property="FontFamily" Value="{StaticResource MonoFont}" />
+    <Setter Property="FontSize" Value="12" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource InkDimBrush}" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="CornerRadius" Value="0" />
+    <Setter Property="Padding" Value="6,3" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+  </Style>
+
+  <Style Selector="Button:pointerover /template/ ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource RaisedBrush}" />
+  </Style>
+
+  <Style Selector="Button:pointerover">
+    <Setter Property="Foreground" Value="{DynamicResource InkBrush}" />
+  </Style>
+
+  <Style Selector="Button.primary">
+    <Setter Property="Foreground" Value="{DynamicResource AccentInkBrush}" />
+    <Setter Property="FontWeight" Value="Bold" />
+  </Style>
+
+  <Style Selector="Button.primary /template/ ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource AccentBrush}" />
+  </Style>
+
+  <Style Selector="Button.primary:pointerover /template/ ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource AccentBrush}" />
+    <Setter Property="Opacity" Value="0.85" />
+  </Style>
+
+  <Style Selector="Button.danger">
+    <Setter Property="Foreground" Value="{DynamicResource ErrorBrush}" />
+  </Style>
+
+  <Style Selector="Button:disabled">
+    <Setter Property="Opacity" Value="0.35" />
+  </Style>
+
+  <!-- nav rows: inverse video when selected -->
+  <Style Selector="Button.nav">
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="HorizontalContentAlignment" Value="Left" />
+    <Setter Property="Padding" Value="8,5" />
+    <Setter Property="Foreground" Value="{DynamicResource InkDimBrush}" />
+  </Style>
+
+  <Style Selector="Button.nav /template/ ContentPresenter">
+    <Setter Property="Background" Value="Transparent" />
+  </Style>
+
+  <Style Selector="Button.nav:pointerover /template/ ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource RaisedBrush}" />
+  </Style>
+
+  <Style Selector="Button.nav.selected /template/ ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource AccentBrush}" />
+  </Style>
+
+  <Style Selector="Button.nav.selected">
+    <Setter Property="Foreground" Value="{DynamicResource AccentInkBrush}" />
+    <Setter Property="FontWeight" Value="Bold" />
+  </Style>
+
+
+  <!-- safety signals: colour is the only emphasis -->
+  <Style Selector="c|RiskChip">
+    <Setter Property="Foreground" Value="{DynamicResource InkFaintBrush}" />
+  </Style>
+
+  <Style Selector="c|RiskChip:safe">
+    <Setter Property="Foreground" Value="{DynamicResource OkBrush}" />
+  </Style>
+
+  <Style Selector="c|RiskChip:caution">
+    <Setter Property="Foreground" Value="{DynamicResource WarnBrush}" />
+  </Style>
+
+  <Style Selector="c|RiskChip:protected">
+    <Setter Property="Foreground" Value="{DynamicResource ErrorBrush}" />
+  </Style>
+
+  <Style Selector="c|AsciiCheck:checked">
+    <Setter Property="Foreground" Value="{DynamicResource AccentBrush}" />
+  </Style>
+
+  <Style Selector="c|AsciiCheck:pointerover">
+    <Setter Property="Foreground" Value="{DynamicResource InkBrush}" />
+  </Style>
+
+  <Style Selector="Button.chip">
+    <Setter Property="Padding" Value="2,1" />
+    <Setter Property="Foreground" Value="{DynamicResource InkDimBrush}" />
+  </Style>
+
+  <Style Selector="Button.chip /template/ ContentPresenter">
+    <Setter Property="Background" Value="Transparent" />
+  </Style>
+
+  <Style Selector="Button.chip.selected">
+    <Setter Property="Foreground" Value="{DynamicResource AccentBrush}" />
+    <Setter Property="FontWeight" Value="Bold" />
+  </Style>
+
+  <!-- ── inputs ─────────────────────────────────────────────────────────── -->
+  <Style Selector="TextBox">
+    <Setter Property="FontFamily" Value="{StaticResource MonoFont}" />
+    <Setter Property="FontSize" Value="12" />
+    <Setter Property="Background" Value="{DynamicResource RaisedBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource InkBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource LineBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="0" />
+    <Setter Property="Padding" Value="8,5" />
+  </Style>
+
+  <Style Selector="ComboBox">
+    <Setter Property="FontFamily" Value="{StaticResource MonoFont}" />
+    <Setter Property="FontSize" Value="12" />
+    <Setter Property="Background" Value="{DynamicResource RaisedBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource InkBrush}" />
+    <Setter Property="CornerRadius" Value="0" />
+    <Setter Property="BorderBrush" Value="{DynamicResource LineBrush}" />
+  </Style>
+
+  <Style Selector="ScrollBar:vertical">
+    <Setter Property="Width" Value="8" />
+  </Style>
+
+</Styles>

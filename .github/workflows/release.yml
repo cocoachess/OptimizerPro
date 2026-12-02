@@ -1,0 +1,51 @@
+name: release
+
+# Runs when a release is published in the GitHub UI, or when a v* tag is pushed.
+on:
+  release:
+    types: [published]
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+
+      - name: Test
+        run: dotnet test tests/OptimizerPro.Core.Tests -c Release
+
+      - name: Publish
+        run: >
+          dotnet publish src/OptimizerPro.App/OptimizerPro.App.csproj
+          -c Release -r win-x64 --self-contained true
+          -p:PublishSingleFile=true
+          -p:IncludeNativeLibrariesForSelfExtract=true
+          -p:EnableCompressionInSingleFile=true
+          -o publish
+
+      - name: Name the artefact
+        shell: pwsh
+        run: |
+          $version = "${{ github.event.release.tag_name }}"
+          if (-not $version) { $version = "${{ github.ref_name }}" }
+          Move-Item publish/OptimizerPro.exe "publish/OptimizerPro-$version-win-x64.exe"
+          (Get-FileHash "publish/OptimizerPro-$version-win-x64.exe" -Algorithm SHA256).Hash.ToLower() +
+            "  OptimizerPro-$version-win-x64.exe" |
+            Out-File "publish/OptimizerPro-$version-win-x64.exe.sha256" -Encoding ascii
+
+      - name: Attach to the release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.event.release.tag_name || github.ref_name }}
+          files: |
+            publish/OptimizerPro-*-win-x64.exe
+            publish/OptimizerPro-*-win-x64.exe.sha256

@@ -1,0 +1,286 @@
+{
+  "services": [
+    {
+      "name": "DiagTrack",
+      "displayName": "Connected User Experiences and Telemetry",
+      "description": "Collects diagnostic and usage data and uploads it to Microsoft.",
+      "category": "Telemetry",
+      "risk": "Safe",
+      "recommendedStartType": "Disabled",
+      "recommendation": "Disabling stops diagnostic data collection. Windows Update, Defender and the Store keep working.",
+      "includedByDefault": true
+    },
+    {
+      "name": "dmwappushservice",
+      "displayName": "WAP Push Message Routing Service",
+      "description": "Routes WAP push messages for device management and telemetry.",
+      "category": "Telemetry",
+      "risk": "Safe",
+      "recommendedStartType": "Disabled",
+      "includedByDefault": true
+    },
+    {
+      "name": "WerSvc",
+      "displayName": "Windows Error Reporting Service",
+      "description": "Queues crash reports for delivery to Microsoft.",
+      "category": "Telemetry",
+      "risk": "Safe",
+      "recommendedStartType": "Manual",
+      "recommendation": "Setting it to Manual keeps on-demand reporting available while removing the background process.",
+      "includedByDefault": true
+    },
+    {
+      "name": "RetailDemo",
+      "displayName": "Retail Demo Service",
+      "description": "Powers retail store demonstration mode. Never used on a personal computer.",
+      "category": "Telemetry",
+      "risk": "Safe",
+      "recommendedStartType": "Disabled",
+      "includedByDefault": true
+    },
+    {
+      "name": "MapsBroker",
+      "displayName": "Downloaded Maps Manager",
+      "description": "Loads downloaded offline maps for the Maps app.",
+      "category": "Optional features",
+      "risk": "Safe",
+      "recommendedStartType": "Manual",
+      "includedByDefault": true
+    },
+    {
+      "name": "Fax",
+      "displayName": "Fax",
+      "description": "Sends and receives faxes through a fax modem.",
+      "category": "Optional features",
+      "risk": "Safe",
+      "recommendedStartType": "Disabled",
+      "includedByDefault": true
+    },
+    {
+      "name": "RemoteRegistry",
+      "displayName": "Remote Registry",
+      "description": "Allows remote computers to read this machine's registry. A common attack surface.",
+      "category": "Security",
+      "risk": "Safe",
+      "recommendedStartType": "Disabled",
+      "recommendation": "Windows disables this by default on modern installs; disabling it is a security improvement.",
+      "includedByDefault": true
+    },
+    {
+      "name": "RemoteAccess",
+      "displayName": "Routing and Remote Access",
+      "description": "Provides dial-up and VPN routing for remote access servers.",
+      "category": "Optional features",
+      "risk": "Safe",
+      "recommendedStartType": "Disabled",
+      "includedByDefault": true
+    },
+    {
+      "name": "SharedAccess",
+      "displayName": "Internet Connection Sharing (ICS)",
+      "description": "Shares this computer's connection with other devices.",
+      "category": "Optional features",
+      "risk": "Safe",
+      "recommendedStartType": "Disabled",
+      "includedByDefault": true
+    },
+    {
+      "name": "WMPNetworkSvc",
+      "displayName": "Windows Media Player Network Sharing Service",
+      "description": "Shares media libraries over the local network.",
+      "category": "Optional features",
+      "risk": "Safe",
+      "recommendedStartType": "Disabled",
+      "includedByDefault": true
+    },
+    {
+      "name": "PhoneSvc",
+      "displayName": "Phone Service",
+      "description": "Manages telephony state for mobile-broadband capable devices.",
+      "category": "Optional features",
+      "risk": "Safe",
+      "recommendedStartType": "Manual",
+      "includedByDefault": true
+    },
+    {
+      "name": "WalletService",
+      "displayName": "WalletService",
+      "description": "Hosts wallet objects used by some payment features.",
+      "category": "Optional features",
+      "risk": "Safe",
+      "recommendedStartType": "Manual",
+      "includedByDefault": true
+    },
+    {
+      "name": "WpcMonSvc",
+      "displayName": "Parental Controls",
+      "description": "Enforces Microsoft Family Safety restrictions.",
+      "category": "Optional features",
+      "risk": "Safe",
+      "recommendedStartType": "Manual",
+      "recommendation": "Only needed when this account is managed by a family group.",
+      "includedByDefault": false
+    },
+    {
+      "name": "SEMgrSvc",
+      "displayName": "Payments and NFC/SE Manager",
+      "description": "Manages NFC payment and secure element hardware.",
+      "category": "Optional features",
+      "risk": "Safe",
+      "recommendedStartType": "Manual",
+      "includedByDefault": false
+    },
+    {
+      "name": "lfsvc",
+      "displayName": "Geolocation Service",
+      "description": "Monitors the system location so apps can request it.",
+      "category": "Privacy",
+      "risk": "Caution",
+      "recommendedStartType": "Manual",
+      "recommendation": "Disabling improves privacy. The Maps app and location-aware features stop working.",
+      "includedByDefault": true
+    },
+    {
+      "name": "WSearch",
+      "displayName": "Windows Search",
+      "description": "Indexes files, e-mail and the Start menu so search results are instant.",
+      "category": "Performance trade-off",
+      "risk": "Caution",
+      "recommendedStartType": "Disabled",
+      "recommendation": "Only disable on a machine with slow storage or a very large profile: Start menu and File Explorer search become slower but still work.",
+      "includedByDefault": false
+    },
+    {
+      "name": "SysMain",
+      "displayName": "SysMain (Superfetch)",
+      "description": "Preloads frequently used programs into memory to speed up launching.",
+      "category": "Performance trade-off",
+      "risk": "Caution",
+      "recommendedStartType": "Disabled",
+      "recommendation": "Modern SSDs gain little from it. Disabling can reduce background disk activity on low-memory machines.",
+      "includedByDefault": false
+    },
+    {
+      "name": "PrintNotify",
+      "displayName": "PrintWorkflow_UserService",
+      "description": "Handles print workflow notifications for Store printing.",
+      "category": "Printing",
+      "risk": "Caution",
+      "recommendedStartType": "Manual",
+      "includedByDefault": false
+    },
+    {
+      "name": "Spooler",
+      "displayName": "Print Spooler",
+      "description": "Queues print jobs for printers and PDF writers.",
+      "category": "Printing",
+      "risk": "Caution",
+      "recommendedStartType": "Disabled",
+      "recommendation": "Only disable if you never print. It has historically been a remote attack surface.",
+      "includedByDefault": false
+    },
+    {
+      "name": "stisvc",
+      "displayName": "Windows Image Acquisition (WIA)",
+      "description": "Supports scanners and some cameras.",
+      "category": "Optional features",
+      "risk": "Caution",
+      "recommendedStartType": "Manual",
+      "includedByDefault": false
+    },
+    {
+      "name": "XblAuthManager",
+      "displayName": "Xbox Live Auth Manager",
+      "description": "Authenticates Xbox Live for games that require it.",
+      "category": "Gaming",
+      "risk": "Caution",
+      "recommendedStartType": "Manual",
+      "recommendation": "Disable only if you never play Xbox-enabled titles such as Game Pass games.",
+      "includedByDefault": false
+    },
+    {
+      "name": "XblGameSave",
+      "displayName": "Xbox Live Game Save",
+      "description": "Synchronises Xbox cloud saves.",
+      "category": "Gaming",
+      "risk": "Caution",
+      "recommendedStartType": "Manual",
+      "includedByDefault": false
+    },
+    {
+      "name": "XboxGipSvc",
+      "displayName": "Xbox Accessory Management",
+      "description": "Manages Xbox controllers.",
+      "category": "Gaming",
+      "risk": "Caution",
+      "recommendedStartType": "Manual",
+      "includedByDefault": false
+    },
+    {
+      "name": "XboxNetApiSvc",
+      "displayName": "Xbox Live Networking Service",
+      "description": "Networking support for Xbox Live titles.",
+      "category": "Gaming",
+      "risk": "Caution",
+      "recommendedStartType": "Manual",
+      "includedByDefault": false
+    },
+    {
+      "name": "bthserv",
+      "displayName": "Bluetooth Support Service",
+      "description": "Discovers and connects Bluetooth devices.",
+      "category": "Hardware",
+      "risk": "Caution",
+      "recommendedStartType": "Manual",
+      "recommendation": "Only disable if the machine has no Bluetooth hardware or you never use it.",
+      "includedByDefault": false
+    },
+    {
+      "name": "TrkWks",
+      "displayName": "Distributed Link Tracking Client",
+      "description": "Maintains shortcuts to files that move between NTFS volumes.",
+      "category": "Optional features",
+      "risk": "Caution",
+      "recommendedStartType": "Disabled",
+      "includedByDefault": false
+    },
+    {
+      "name": "PcaSvc",
+      "displayName": "Program Compatibility Assistant Service",
+      "description": "Watches for programs that fail and offers compatibility fixes.",
+      "category": "Performance trade-off",
+      "risk": "Caution",
+      "recommendedStartType": "Manual",
+      "includedByDefault": false
+    },
+    {
+      "name": "NcaSvc",
+      "displayName": "Network Connectivity Assistant",
+      "description": "Checks whether direct access connectivity is working.",
+      "category": "Optional features",
+      "risk": "Caution",
+      "recommendedStartType": "Manual",
+      "includedByDefault": false
+    },
+    {
+      "name": "WpnService",
+      "displayName": "Windows Push Notifications System Service",
+      "description": "Delivers push notifications, including Store and app notifications.",
+      "category": "Performance trade-off",
+      "risk": "Caution",
+      "recommendedStartType": "Manual",
+      "recommendation": "Disabling stops all notifications, including from the Microsoft Store and Mail.",
+      "includedByDefault": false
+    },
+    {
+      "name": "DPS",
+      "displayName": "Diagnostic Policy Service",
+      "description": "Detects and troubleshoots Windows problems automatically.",
+      "category": "Diagnostics",
+      "risk": "Caution",
+      "recommendedStartType": "Manual",
+      "recommendation": "Disabling it also disables the built-in troubleshooters.",
+      "includedByDefault": false
+    }
+  ]
+}

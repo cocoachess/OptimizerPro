@@ -1,0 +1,63 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="using:OptimizerPro.App.Controls"
+             xmlns:views="using:OptimizerPro.App.Views"
+             x:Class="OptimizerPro.App.Views.HistoryView">
+
+  <Grid RowDefinitions="Auto,*,Auto">
+
+    <c:AsciiPanel Grid.Row="0" Title="change log" Meta="{Binding CountText}" Margin="0,0,4,10">
+      <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+        <TextBlock Classes="small" Text="{Binding Explanation}" MaxLines="2"
+                   TextTrimming="CharacterEllipsis" />
+        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">
+          <Button Content="[ refresh ]" Command="{Binding RefreshCommand}" />
+          <Button Classes="danger" Content="[ clear log ]" Command="{Binding ClearCommand}" />
+        </StackPanel>
+      </Grid>
+    </c:AsciiPanel>
+
+    <c:AsciiPanel Grid.Row="1" Title="entries" Meta="{Binding Items.Count}" Margin="0,0,4,0">
+      <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Spacing="2">
+
+          <TextBlock Classes="small" IsVisible="{Binding IsEmpty}"
+                     Text="nothing has been changed yet - anything this app does will appear here with an undo where one exists." />
+
+          <ItemsControl ItemsSource="{Binding Items}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate>
+                <StackPanel Spacing="2" Margin="0,0,0,4">
+                  <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                    <StackPanel Spacing="1">
+                      <StackPanel Orientation="Horizontal" Spacing="8">
+                        <TextBlock Classes="head" Text="{Binding Title}" />
+                        <TextBlock Classes="tiny" Text="{Binding KindText}" />
+                        <TextBlock Classes="tiny ok" Text="[ reversible ]" IsVisible="{Binding CanUndo}" />
+                        <TextBlock Classes="tiny faint" Text="{Binding StateText}" IsVisible="{Binding !CanUndo}" />
+                      </StackPanel>
+                      <TextBlock Classes="tiny" Text="{Binding TimeText}" />
+                      <TextBlock Classes="tiny" Text="{Binding NoteText}" IsVisible="{Binding HasNote}" MaxLines="1"
+                                 TextTrimming="CharacterEllipsis" />
+                    </StackPanel>
+                    <Button Grid.Column="1" Content="[ undo ]" Command="{Binding UndoCommand}"
+                            IsVisible="{Binding CanUndo}" VerticalAlignment="Center" />
+                  </Grid>
+                  <Rectangle Classes="dotted" Margin="0,3,0,0" />
+                </StackPanel>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+
+          <StackPanel Spacing="1" Margin="0,8,0,0">
+            <TextBlock Classes="label" Text="local file" />
+            <TextBlock Classes="tiny" Text="{Binding DataFolder}" />
+            <TextBlock Classes="tiny" Text="never leaves this computer, safe to delete at any time." />
+          </StackPanel>
+        </StackPanel>
+      </ScrollViewer>
+    </c:AsciiPanel>
+
+    <views:StatusBar Grid.Row="2" />
+  </Grid>
+</UserControl>

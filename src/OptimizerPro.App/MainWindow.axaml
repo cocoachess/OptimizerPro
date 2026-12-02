@@ -1,0 +1,107 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:OptimizerPro.App.ViewModels"
+        xmlns:views="using:OptimizerPro.App.Views"
+        x:Class="OptimizerPro.App.MainWindow"
+        Title="optimiserpro"
+        Width="1120" Height="740"
+        MinWidth="960" MinHeight="620"
+        WindowStartupLocation="CenterScreen"
+        Icon="avares://OptimizerPro/Assets/app.ico"
+        Background="{DynamicResource ScreenBrush}"
+        FontFamily="{StaticResource MonoFont}">
+
+  <Window.DataTemplates>
+    <DataTemplate DataType="{x:Type vm:DashboardViewModel}">
+      <views:DashboardView />
+    </DataTemplate>
+    <DataTemplate DataType="{x:Type vm:JunkViewModel}">
+      <views:JunkView />
+    </DataTemplate>
+    <DataTemplate DataType="{x:Type vm:DebloatViewModel}">
+      <views:DebloatView />
+    </DataTemplate>
+    <DataTemplate DataType="{x:Type vm:StartupViewModel}">
+      <views:StartupView />
+    </DataTemplate>
+    <DataTemplate DataType="{x:Type vm:PerformanceViewModel}">
+      <views:PerformanceView />
+    </DataTemplate>
+    <DataTemplate DataType="{x:Type vm:StorageViewModel}">
+      <views:StorageView />
+    </DataTemplate>
+    <DataTemplate DataType="{x:Type vm:HistoryViewModel}">
+      <views:HistoryView />
+    </DataTemplate>
+    <DataTemplate DataType="{x:Type vm:SettingsViewModel}">
+      <views:SettingsView />
+    </DataTemplate>
+  </Window.DataTemplates>
+
+  <Grid ColumnDefinitions="208,*">
+
+    <!-- ── sidebar ─────────────────────────────────────────────────────── -->
+    <Border Grid.Column="0"
+            Background="{DynamicResource PanelBrush}"
+            BorderBrush="{DynamicResource LineBrush}"
+            BorderThickness="0,0,1,0">
+      <DockPanel Margin="12,14,12,12">
+
+        <StackPanel DockPanel.Dock="Top" Spacing="1" Margin="2,0,0,16">
+          <TextBlock Classes="head" Text=":: optimiserpro" />
+          <TextBlock Classes="tiny" Text="windows 11 utility" />
+        </StackPanel>
+
+        <StackPanel DockPanel.Dock="Bottom" Spacing="5">
+          <Rectangle Classes="dotted" />
+
+          <Button HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch"
+                  Command="{Binding ToggleThemeCommand}" ToolTip.Tip="switch theme">
+            <Grid ColumnDefinitions="*,Auto">
+              <TextBlock Classes="tiny" Text="{Binding ElevationBadge}" />
+              <TextBlock Grid.Column="1" Classes="tiny" Text="{Binding ThemeLabel}" />
+            </Grid>
+          </Button>
+
+          <TextBlock Classes="tiny" Text="1-8  switch page" />
+          <TextBlock Classes="tiny" Text="{Binding VersionText}" />
+        </StackPanel>
+
+        <ItemsControl ItemsSource="{Binding NavItems}">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate>
+              <Button Classes="nav"
+                      Classes.selected="{Binding IsSelected}"
+                      Command="{Binding Command}"
+                      CommandParameter="{Binding}">
+                <Grid ColumnDefinitions="16,*,Auto">
+                  <TextBlock Text="{Binding Glyph}"
+                             FontWeight="Bold"
+                             Foreground="{Binding $parent[Button].Foreground}" />
+                  <TextBlock Grid.Column="1" Text="{Binding Label}"
+                             Foreground="{Binding $parent[Button].Foreground}" />
+                  <TextBlock Grid.Column="2" Text="{Binding Shortcut}" Classes="tiny"
+                             IsVisible="{Binding !IsSelected}" Margin="8,0,0,0" VerticalAlignment="Center" />
+                </Grid>
+              </Button>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+
+      </DockPanel>
+    </Border>
+
+    <!-- ── page ────────────────────────────────────────────────────────── -->
+    <Grid Grid.Column="1" RowDefinitions="Auto,*">
+
+      <StackPanel Grid.Row="0" Margin="20,16,20,12" Spacing="1">
+        <TextBlock Classes="title" Text="{Binding PageTitle}" />
+        <TextBlock Classes="small" Text="{Binding PageSubtitle}" />
+      </StackPanel>
+
+      <ContentControl Grid.Row="1" Content="{Binding CurrentView}" Margin="20,0,14,14" />
+
+    </Grid>
+
+  </Grid>
+</Window>

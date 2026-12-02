@@ -1,0 +1,12 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="OptimizerPro.App.Views.StatusBar">
+
+  <Grid ColumnDefinitions="Auto,*" IsVisible="{Binding HasStatus}" Margin="0,10,0,0" ColumnSpacing="6">
+    <TextBlock Text="[ok]" Classes="accent" FontWeight="Bold" IsVisible="{Binding !StatusIsError}" />
+    <TextBlock Text="[!!]" Classes="error" FontWeight="Bold" IsVisible="{Binding StatusIsError}" />
+    <TextBlock Grid.Column="1" Text="{Binding StatusText}"
+               Foreground="{DynamicResource InkBrush}" IsVisible="{Binding !StatusIsError}" />
+    <TextBlock Grid.Column="1" Text="{Binding StatusText}" Classes="error" IsVisible="{Binding StatusIsError}" />
+  </Grid>
+</UserControl>

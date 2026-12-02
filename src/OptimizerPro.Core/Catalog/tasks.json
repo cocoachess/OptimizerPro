@@ -1,0 +1,96 @@
+{
+  "tasks": [
+    {
+      "path": "\\Microsoft\\Windows\\Application Experience",
+      "name": "ProgramDataUpdater",
+      "description": "Sends information about installed programs to Microsoft's application compatibility database.",
+      "category": "Telemetry",
+      "risk": "Safe",
+      "recommendation": "Application compatibility checks for Windows Update are not affected.",
+      "includedByDefault": true
+    },
+    {
+      "path": "\\Microsoft\\Windows\\Application Experience",
+      "name": "StartupAppTask",
+      "description": "Scans startup entries and reports them for compatibility analysis.",
+      "category": "Telemetry",
+      "risk": "Safe",
+      "includedByDefault": true
+    },
+    {
+      "path": "\\Microsoft\\Windows\\Autochk",
+      "name": "Proxy",
+      "description": "A placeholder task that performs no useful work on modern systems.",
+      "category": "Telemetry",
+      "risk": "Safe",
+      "includedByDefault": true
+    },
+    {
+      "path": "\\Microsoft\\Windows\\Customer Experience Improvement Program",
+      "name": "Consolidator",
+      "description": "Collects the Customer Experience Improvement Program usage data and uploads it.",
+      "category": "Telemetry",
+      "risk": "Safe",
+      "recommendation": "This is pure telemetry collection.",
+      "includedByDefault": true
+    },
+    {
+      "path": "\\Microsoft\\Windows\\Customer Experience Improvement Program",
+      "name": "UsbCeip",
+      "description": "Reports USB device usage statistics to the Customer Experience Improvement Program.",
+      "category": "Telemetry",
+      "risk": "Safe",
+      "includedByDefault": true
+    },
+    {
+      "path": "\\Microsoft\\Windows\\DiskDiagnostic",
+      "name": "Microsoft-Windows-DiskDiagnosticDataCollector",
+      "description": "Sends disk diagnostic data to Microsoft.",
+      "category": "Telemetry",
+      "risk": "Safe",
+      "recommendation": "Disk health monitoring by Windows itself is unaffected.",
+      "includedByDefault": true
+    },
+    {
+      "path": "\\Microsoft\\Windows\\Feedback",
+      "name": "Siuf",
+      "description": "The feedback notification task that occasionally asks you to rate Windows.",
+      "category": "Telemetry",
+      "risk": "Safe",
+      "includedByDefault": true
+    },
+    {
+      "path": "\\Microsoft\\Windows\\Windows Error Reporting",
+      "name": "QueueReporting",
+      "description": "Uploads queued Windows Error Reporting crash data.",
+      "category": "Telemetry",
+      "risk": "Safe",
+      "includedByDefault": true
+    },
+    {
+      "path": "\\Microsoft\\Windows\\Application Experience",
+      "name": "AitAgent",
+      "description": "Application Impact Telemetry agent: records program usage for Microsoft's compatibility database.",
+      "category": "Telemetry",
+      "risk": "Safe",
+      "includedByDefault": true
+    },
+    {
+      "path": "\\Microsoft\\Windows\\CloudExperienceHost",
+      "name": "CreateObjectTask",
+      "description": "Pre-creates cloud experience host objects at logon.",
+      "category": "Startup overhead",
+      "risk": "Caution",
+      "recommendation": "Only remove on machines that never sign in with a work or school account.",
+      "includedByDefault": false
+    },
+    {
+      "path": "\\Microsoft\\Windows\\WindowsBackup",
+      "name": "ConfigNotification",
+      "description": "Nags about configuring the deprecated Windows Backup feature.",
+      "category": "Notifications",
+      "risk": "Safe",
+      "includedByDefault": false
+    }
+  ]
+}

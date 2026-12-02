@@ -1,0 +1,68 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="using:OptimizerPro.App.Controls"
+             xmlns:views="using:OptimizerPro.App.Views"
+             x:Class="OptimizerPro.App.Views.StartupView">
+
+  <Grid RowDefinitions="Auto,Auto,*,Auto">
+
+    <c:AsciiPanel Grid.Row="0" Title="programs that start with windows"
+                  Meta="{Binding TotalText}" Margin="0,0,4,10">
+      <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+        <StackPanel Spacing="1">
+          <TextBlock Classes="head" Text="{Binding EnabledText}" />
+          <TextBlock Classes="tiny" MaxLines="2" TextTrimming="CharacterEllipsis"
+                     Text="turning an entry off is what task manager does - the program is kept and can be switched back on." />
+        </StackPanel>
+        <Button Grid.Column="1" Content="[ rescan ]" Command="{Binding ScanCommand}"
+                IsEnabled="{Binding IsIdle}" VerticalAlignment="Center" />
+      </Grid>
+    </c:AsciiPanel>
+
+    <TextBox Grid.Row="1" Text="{Binding SearchText, Mode=TwoWay}" Margin="0,0,4,10"
+             Watermark="search startup programs" />
+
+    <c:AsciiPanel Grid.Row="2" Title="entries" Meta="{Binding Entries.Count}" Margin="0,0,4,0">
+      <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Spacing="2" Margin="0,0,8,0">
+
+          <StackPanel Spacing="2" IsVisible="{Binding ShowEmptyState}">
+            <TextBlock Classes="head" Text="no startup programs found" />
+            <TextBlock Classes="small" Text="nothing is set to start automatically for this account." />
+          </StackPanel>
+
+          <ItemsControl ItemsSource="{Binding Entries}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate>
+                <StackPanel Spacing="2" Margin="0,0,0,4">
+                  <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+
+                    <StackPanel Spacing="1">
+                      <StackPanel Orientation="Horizontal" Spacing="8">
+                        <TextBlock Classes="head" Text="{Binding Name}" />
+                        <c:RiskChip Level="{Binding Risk}" Note="{Binding RiskNote}" VerticalAlignment="Center" />
+                        <TextBlock Classes="tiny" Text="{Binding ScopeText}" />
+                        <TextBlock Classes="tiny ok" Text="[ on ]" IsVisible="{Binding IsEnabled}" />
+                        <TextBlock Classes="tiny faint" Text="[ off ]" IsVisible="{Binding !IsEnabled}" />
+                      </StackPanel>
+                      <TextBlock Classes="tiny" Text="{Binding Command}" TextTrimming="CharacterEllipsis"
+                                 MaxLines="1" />
+                      <TextBlock Classes="small" Text="{Binding AdviceText}" IsVisible="{Binding HasAdvice}" MaxLines="1"
+                                 TextTrimming="CharacterEllipsis" />
+                    </StackPanel>
+
+                    <Button Grid.Column="1" Content="{Binding ToggleText}" Command="{Binding ToggleCommand}"
+                            VerticalAlignment="Center" />
+                  </Grid>
+                  <Rectangle Classes="dotted" Margin="0,3,0,0" />
+                </StackPanel>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </StackPanel>
+      </ScrollViewer>
+    </c:AsciiPanel>
+
+    <views:StatusBar Grid.Row="3" />
+  </Grid>
+</UserControl>

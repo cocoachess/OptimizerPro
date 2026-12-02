@@ -1,0 +1,23 @@
+# Build output
+bin/
+obj/
+artifacts/
+*.user
+*.suo
+.vs/
+.idea/
+.vscode/
+
+# Publish output
+publish/
+*.pdb
+*.nupkg
+
+# OS noise
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Python bytecode from tools/
+__pycache__/
+*.pyc
