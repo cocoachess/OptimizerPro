@@ -66,7 +66,7 @@ def main():
     draw.text((text_x + 4, 470), "reversible  ·  no telemetry  ·  single file",
               font=font("DejaVuSans.ttf", 26), fill=(190, 187, 178))
 
-    draw.text((text_x + 4, 524), "github.com/cocoachess/OptimizerPro",
+    draw.text((text_x + 4, 524), "github.com/qebyx/OptimizerPro",
               font=font("DejaVuSans-Bold.ttf", 26), fill=PAPER)
 
     card.save(OUT, optimize=True)
