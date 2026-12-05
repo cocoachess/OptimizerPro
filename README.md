@@ -1,48 +1,83 @@
 <div align="center">
 
-<img src="docs/logo.png" width="240" alt="OptimizerPro">
+<img src="docs/logo.png" width="180" alt="OptimizerPro">
 
 # OptimizerPro
 
-**A Windows 11 optimiser you can audit.** It shows exactly what it will clean, disable or remove
-before it touches anything — and can take the change back afterwards.
+**Clean up Windows 11 without handing the keys to a black box.** Every file, app, service and startup
+entry is listed with its size and a `[ safe ]` or `[ caution ]` label before anything runs — and
+everything reversible is journalled, so it can be undone from one page.
 
-<img alt="Windows 11" src="https://img.shields.io/badge/Windows%2011-x64-1D6B42?style=flat-square&logo=windows11&logoColor=F3F1E9">
+<img alt="Build" src="https://github.com/qebyx/OptimizerPro/actions/workflows/build.yml/badge.svg">
 <img alt="Version" src="https://img.shields.io/badge/version-1.2.2-1D6B42?style=flat-square">
 <img alt="License" src="https://img.shields.io/badge/license-MIT-1D6B42?style=flat-square">
+<img alt="Windows 11" src="https://img.shields.io/badge/Windows%2011-x64-1D6B42?style=flat-square&logo=windows11&logoColor=F3F1E9">
 <img alt=".NET" src="https://img.shields.io/badge/.NET-8-1D6B42?style=flat-square&logo=dotnet&logoColor=F3F1E9">
 <img alt="No telemetry" src="https://img.shields.io/badge/telemetry-none-1D6B42?style=flat-square">
-<img alt="No installer" src="https://img.shields.io/badge/installer-none%2C%20single%20file-1D6B42?style=flat-square">
 
-### **[Download the Windows 11 build →](dist/OptimizerPro-1.2.2-win-x64.exe)**
+**[Download for Windows 11 →](dist/OptimizerPro-1.2.2-win-x64.exe)** · 43 MB, one file, no installer ·
+[SHA-256](dist/OptimizerPro-1.2.2-win-x64.exe.sha256)
 
-[Run notes and checksum](dist/README.md) · [What changed](CHANGELOG.md) · [How it stays safe](#safety-model)
+<sub>43 engine tests · zero network calls · unsigned, so Windows SmartScreen asks once — [verify the download](#verify-the-download) first if you want to.</sub>
+
+[How it works](#how-it-works) · [Screenshots](#screenshots) · [Safety model](#safety-model) · [How it compares](#how-it-compares) · [Building](#building) · [What changed](CHANGELOG.md)
 
 </div>
+
+<img src="docs/how-it-works.gif" alt="OptimizerPro: every page of the app in both palettes, captioned" width="820">
+
+## How it works
+
+Four steps, and three of them are yours:
+
+1. **Scan.** The dashboard measures what is actually reclaimable on this PC — not a marketing
+   estimate — and lists what is running, installed and scheduled.
+2. **Review the plan.** One-click optimisation builds a plan and stops. Every step shows what it
+   touches, how many items it affects, how much space it recovers and its own checkbox. Nothing runs
+   until you press the button, and nothing is folded into a summary you cannot open.
+3. **Apply.** One UAC prompt at launch, then the work happens with a per-step report: what was
+   changed, what was skipped, what failed and why. A file held open by a running program is reported
+   as skipped.
+4. **Undo.** Every registry value, service start type, startup entry and scheduled task change is
+   journalled with its previous value. The History page reverses any of them. Application and file
+   removals are permanent, and are labelled permanent before you can trigger them.
+
+The 15-second tour above is not a mock-up: the frames are captured by the app's own headless
+renderer (`docs/how-it-works.gif` is rebuilt by `tools/make-demo-gif.py`), so it cannot drift from
+the interface you download.
 
 ## Quick start
 
 1. **Download** the executable above — one self-contained file, nothing to install.
 2. **Run it.** Windows asks for administrator rights once, at launch, and then leaves you alone.
 3. **Look, then choose.** Every page lists what it found with sizes, risk signals and what each item
-   touches. Nothing runs until you press the button, and nothing is hidden in a summary.
-4. **Undo if you want.** Startup entries, services, scheduled tasks and registry values are journaled on
-   the History page, so any of them can be reverted later.
+   touches.
+4. **Undo if you want.** Startup entries, services, scheduled tasks and registry values are journalled
+   on the History page, so any of them can be reverted later.
 
 > **Before your first run**, create a restore point — Settings → safety has a one-click checkpoint, and
 > the Performance page has `[ create restore point ]`. System Protection is enabled for you if it is off.
 
-| Light | Dark |
-| --- | --- |
-| ![Dashboard](docs/dashboard.png) | ![Dashboard in the dark theme](docs/dashboard-dark.png) |
-| ![Junk files](docs/junk-files.png) | ![Storage](docs/storage.png) |
+### Verify the download
+
+The build is unsigned, so Windows shows *"Windows protected your PC"* on first launch (More info →
+Run anyway). Check the file instead of trusting the prompt:
+
+```powershell
+Get-FileHash .\OptimizerPro-1.2.2-win-x64.exe -Algorithm SHA256
+```
+
+The result must be `51ebe56a9e5171fb10c2ffcdfd9bba47e270857625dafe37b09878a81cca4628`, and the same value
+is in [the `.sha256` file](dist/OptimizerPro-1.2.2-win-x64.exe.sha256). If it differs, do not run the
+file. If you would rather not trust a binary at all, [build it yourself](#building) — the source in
+this repository is the whole program.
 
 ## At a glance
 
 |  | What it does |
 | --- | --- |
 | **One-click, reviewed** | Measures what is actually reclaimable, then builds a plan: every step with what it touches, how many items and how much space, each with its own checkbox. |
-| **Junk cleaning** | Twelve rule-driven categories limited to data Windows or an app regenerates — with the exact folders listed before anything is deleted. |
+| **Junk cleaning** | 44 rules in twelve categories, limited to data Windows or an app regenerates — with the exact folders listed before anything is deleted. |
 | **Debloat** | Detected Appx packages by publisher, size and install date, with `[ safe ]` / `[ caution ]` / `[ protected ]` signals and a risk filter. |
 | **Startup** | The same `StartupApproved` mechanism Task Manager uses. Nothing is deleted; entries are switched off and can be switched back on. |
 | **Performance** | A short, hand-reviewed list of optional services and scheduled tasks with trade-off notes — Windows Update, Defender, networking and audio are blocked in code. |
@@ -51,6 +86,18 @@ before it touches anything — and can take the change back afterwards.
 | **No network** | No account, no telemetry, no analytics, no updater. Every scan and change happens on your PC. |
 
 ---
+
+## Screenshots
+
+| Light | Dark |
+| --- | --- |
+| ![Dashboard](docs/dashboard.png) | ![Dashboard in the dark theme](docs/dashboard-dark.png) |
+| ![Junk files](docs/junk.png) | ![Debloat](docs/debloat.png) |
+
+![History and undo](docs/history.png)
+
+<sub>Captured by the headless renderer on the build machine, which is Linux — that is why the host
+panel reads Ubuntu. On Windows it reads your own machine.</sub>
 
 ## What it does
 
@@ -134,6 +181,34 @@ permanent and labelled as such rather than pretending otherwise.
 6. **Honest report.** Every step reports what it scanned, what it changed, what succeeded, what failed and
    why. Files held open by a running program are reported as skipped, not silently ignored.
 
+## How it compares
+
+The honest version, checked against each project's own documentation in December 2026:
+
+|  | OptimizerPro | CCleaner Free | BleachBit | Win11Debloat |
+| --- | --- | --- | --- | --- |
+| Cleans disposable files | Yes | Yes | Yes | No |
+| Removes preinstalled apps | Yes, reviewed catalogue | Uninstaller only | No | Yes, scripted |
+| Startup, services and scheduled tasks | All three | Startup only | No | Some, scripted |
+| Per-change undo journal | Every reversible change | No | No — preview only | Scripted revert |
+| Open source | Yes | No | Yes | Yes |
+| No account, no network, no usage data | Yes | Usage data | Yes | Yes |
+| Interface | Terminal-style GUI | GUI | GUI | PowerShell script + GUI |
+
+**When something else is the better choice** — and the README should say so:
+
+- **You want one button and no decisions.** Use BleachBit with recommended cleaners, or accept
+  CCleaner's health check. OptimizerPro always stops for a review, by design.
+- **You are debloating a fleet, unattended.** Win11Debloat is a script with command-line parameters and
+  audit-mode support; this app is a desktop program.
+- **You want 300 Windows privacy settings toggled.** O&O ShutUp10 does that and does it well; OptimizerPro
+  keeps a short, reviewed list of services and tasks instead.
+- **You are on Windows 10.** Win11Debloat supports it; OptimizerPro targets Windows 11.
+
+**Status, honestly:** 1.2.2, first published 1 December 2026, built by one person. There are no users to
+quote yet and no logos to show, so the things worth checking are the code, the 43 tests and the hash above —
+all of which you can inspect before running anything.
+
 ## What it deliberately does not do
 
 No registry "tweaks", no prefetch deletion, no disabling of services beyond the curated list, no fake
@@ -159,7 +234,7 @@ dotnet test tests/OptimizerPro.Core.Tests
 dotnet run --project src/OptimizerPro.App
 ```
 
-Publish a self-contained Windows build (a single ~94 MB executable, no runtime install required):
+Publish a self-contained Windows build (a single 43 MB executable, no runtime install required):
 
 ```bash
 dotnet publish src/OptimizerPro.App -c Release -r win-x64 --self-contained true \
@@ -177,6 +252,9 @@ saves a PNG per page in both themes and writes any XAML or binding warnings to `
 dotnet run --project tests/OptimizerPro.App.Headless -- artifacts
 ```
 
+The last run captured 8 pages and 3 dark-theme pages with an empty log. `tools/make-demo-gif.py` turns
+those captures into the tour at the top of this page.
+
 ## Project layout
 
 ```
@@ -188,6 +266,7 @@ src/OptimizerPro.Core/           engine, no UI dependencies
 src/OptimizerPro.App/            Avalonia desktop UI (view-models and views are independent of the engine)
 tests/OptimizerPro.Core.Tests/   43 tests covering the safety gate, cleaning, catalogues and planning
 tests/OptimizerPro.App.Headless/ headless render harness
+tools/                           icon and demo-image generators (Python, no build step)
 ```
 
 The engine is separated from the UI on purpose: scanning, detection, optimisation and cleanup are ordinary
@@ -235,9 +314,19 @@ The four controls that make this work live in `src/OptimizerPro.App/Controls` (`
 
 - Windows-only features (Appx removal, services, tasks, restore points, volume optimisation, Recycle Bin) are
   guarded and report plainly when unavailable; the app still runs elsewhere for development and review.
-- The UI in this repository was verified by headless rendering of every page in both themes, not by manual
-  use on a live Windows 11 installation.
+- The interface is verified by headless rendering of every page in both themes and by the engine's tests,
+  not yet by hand on a live Windows 11 installation. Treat 1.2.2 as an auditable 1.x, not a finished
+  consumer product.
 - Removed applications are not restored by the app's undo system; reinstall them from the Microsoft Store.
+
+## Contributing
+
+Bug reports and pull requests are welcome — the engine, its tests and the headless UI harness build on any
+platform. Start with [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).
+
+**If this is the optimiser you were looking for, star the repository.** With no users to quote and no
+budget for ads, a star is the only signal that tells the next person this is worth the download — and it is
+the one thing on this page you can do in a single click.
 
 ## License
 
