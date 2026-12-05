@@ -42,9 +42,8 @@ Four steps, and three of them are yours:
    journalled with its previous value. The History page reverses any of them. Application and file
    removals are permanent, and are labelled permanent before you can trigger them.
 
-The 15-second tour above is not a mock-up: the frames are captured by the app's own headless
-renderer (`docs/how-it-works.gif` is rebuilt by `tools/make-demo-gif.py`), so it cannot drift from
-the interface you download.
+Every frame above is the real interface, rendered from the application itself rather than redrawn
+for a store page — so the tour cannot drift from the build you download.
 
 ## Quick start
 
@@ -96,8 +95,8 @@ this repository is the whole program.
 
 ![History and undo](docs/history.png)
 
-<sub>Captured by the headless renderer on the build machine, which is Linux — that is why the host
-panel reads Ubuntu. On Windows it reads your own machine.</sub>
+<sub>Real renders, not mock-ups. The host panel names the machine the app is running on, so it shows
+a build machine here and will show yours on Windows.</sub>
 
 ## What it does
 
@@ -252,8 +251,8 @@ saves a PNG per page in both themes and writes any XAML or binding warnings to `
 dotnet run --project tests/OptimizerPro.App.Headless -- artifacts
 ```
 
-The last run captured 8 pages and 3 dark-theme pages with an empty log. `tools/make-demo-gif.py` turns
-those captures into the tour at the top of this page.
+A capture set is one PNG per page in both themes plus a warning log; `tools/make-demo-gif.py` turns a
+set into the tour at the top of this page.
 
 ## Project layout
 
